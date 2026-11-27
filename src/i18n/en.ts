@@ -1,6 +1,22 @@
 // src/i18n/en.ts
 export const en = {
   "app.name": "FOODOO",
+  "nav.currentStep": "Current step of the day",
+  "today.menus.title": "Today's menus",
+  "today.menus.available": "Available",
+  "today.menus.left": "{qty} left over",
+  "today.share.action": "Share list",
+  "today.share.copied": "Cooking list copied",
+  "today.share.failed": "Could not share the list. Please try again.",
+  "week.leftoverCost": "Money lost on leftovers",
+  "week.missedEarnings": "Margin missed by selling out",
+  "week.moneyNote":
+    "Worked out with your current prices and costs. Leftovers count at cost minus leftover value; missed margin is price minus cost.",
+  "plan.cost": "Cooking cost {amount}",
+  "plan.revenue": "If all sell {amount}",
+  "close.progress": "{ready} of {total} menus ready",
+  "service.progress": "{soldOut} of {total} menus sold out",
+  "settings.jump": "Settings sections",
   "app.skip": "Skip to content",
   "app.loading": "Loading…",
   "app.offlineReady": "Ready to work offline.",
@@ -13,8 +29,11 @@ export const en = {
   "nav.service": "Sales",
   "nav.close": "Close",
   "nav.settings": "Settings",
+  "nav.tutorial": "Tutorial",
 
   "header.demo": "Demo data",
+  "header.demoSwitch": "Change demo",
+  "header.demoTime": "Demo time",
   "header.offline": "Offline. Saved on this device.",
 
   "common.save": "Save",
@@ -33,6 +52,8 @@ export const en = {
   "lang.en": "English",
   "lang.id": "Bahasa Indonesia",
 
+  "start.title": "Start using FOODOO",
+  "start.lead": "Everything stays on this device. No account needed.",
   "welcome.start": "Start setup",
   "welcome.continue": "Continue setup",
   "demo.pick.title": "Choose a demo stall",
@@ -48,6 +69,19 @@ export const en = {
     "Night stall open past midnight. Sales after 00:00 still count for the evening the stall opened.",
   "demo.s4.desc":
     "Stall that opened four days ago. There is not enough history yet, so suggestions start from the usual portions and adjust.",
+  "demo.launch.stall": "1. Pick a stall",
+  "demo.launch.moment": "2. Press a moment to open it",
+  "demo.launch.note":
+    "A moment sets a simulated demo time, shown next to the Demo data badge.",
+  "demo.launch.realClock": "Open with the real clock",
+  "demo.moment.plan.title": "Morning plan",
+  "demo.moment.plan.desc": "Suggested portions, ready to accept",
+  "demo.moment.service.title": "Selling",
+  "demo.moment.service.desc": "Food is cooked and one menu has sold out",
+  "demo.moment.close.title": "Closing time",
+  "demo.moment.close.desc": "Two menus sold out, leftovers to enter",
+  "demo.moment.summary.title": "Weekly summary",
+  "demo.moment.summary.desc": "Past days, charts and money",
   "demo.refreshed": "Demo dates moved up to today",
   "welcome.demo": "Try demo stall",
   "welcome.demoNote":
@@ -185,11 +219,11 @@ export const en = {
   "transfer.format.csv": "CSV",
   "transfer.format.xlsx": "XLSX",
   "transfer.hint.json":
-    "Full backup of your stall, menus and every day. Use it to move to a new phone.",
+    "Full backup of your stall, menus, every day and register sales. Use it to move to a new phone.",
   "transfer.hint.csv":
     "Daily records per menu, one row each. Opens in any spreadsheet app.",
   "transfer.hint.xlsx":
-    "Full backup for Excel or Google Sheets, in four sheets: Stall, Menus, Days, MenuDays.",
+    "Full backup for Excel or Google Sheets, in five sheets: Stall, Menus, Days, MenuDays, Sales.",
   "transfer.export.action": "Export file",
   "transfer.exported": "File saved",
   "transfer.exportFailed": "Could not export. Please try again.",
@@ -316,7 +350,7 @@ export const en = {
   "settings.language.title": "Language",
   "settings.data.title": "Data",
   "settings.data.onDevice":
-    "Everything is stored only on this device. Nothing is sent anywhere.",
+    "Everything is stored only on this device. Nothing leaves it unless you share or export it.",
   "settings.data.loadDemo": "Load demo stall",
   "settings.data.resetDemo": "Reset demo data",
   "settings.data.switchDemo": "Choose another demo stall",
@@ -336,7 +370,7 @@ export const en = {
   "settings.about.title": "About",
   "settings.about.version": "Version {version}",
   "settings.about.body":
-    "FOODOO suggests portions with fixed, explainable rules. It uses no AI model. The licences of the libraries and fonts, and the AI assistance used to build the app, are listed in the project README.",
+    "FOODOO suggests portions with fixed, explainable rules. It uses no AI model. The licences of the libraries and fonts are listed in the project README.",
   "settings.about.link": "Open the project README",
 
   "register.title": "Register",
@@ -431,7 +465,7 @@ export const en = {
     "FOODOO uses a few fixed rules. This page shows them on an example, worked out by the same code the app uses for your stall.",
   "how.exampleNote":
     "Example stall. These numbers are an example, not your data.",
-  "how.demandTitle": "1. How many people wanted a menu that sold out",
+  "how.demandTitle": "3. How many people wanted a menu that sold out",
   "how.demandSetup":
     "Example: Nasi Uduk. {cooked} portions were cooked, and the last one was sold at {time}.",
   "how.barBefore": "(before {time})",
@@ -449,14 +483,13 @@ export const en = {
     "The guess is never more than 3 times what was cooked ({cap} here).",
   "how.ruleBusy":
     "A busy hour counts 4 times, a normal hour 2 times and a quiet hour once. You set them in Settings.",
-  "how.suggestTitle": "2. How tomorrow's portions are suggested",
+  "how.suggestTitle": "4. How tomorrow's portions are suggested",
   "how.suggestMoney":
     "Each extra portion sold earns {gain}. Each portion left over loses {loss}, what it cost to cook.",
   "how.suggestCover":
     "Here a leftover loses more than a sale earns, so FOODOO does not cook for the busiest day. It picks the amount that would have been enough on about {cover} of every 100 past days.",
   "how.suggestHistory":
     "On the last {count} {weekdays}, people wanted: {values}.",
-  "how.suggested": "Suggested",
   "how.ruleEligible":
     "Only closed, normal days count. Unusual days and days not closed are left out.",
   "how.ruleWeekday":
@@ -468,8 +501,107 @@ export const en = {
   "how.notTitle": "What FOODOO does not do",
   "how.notAi":
     "It uses no AI model. Every number comes from the fixed rules on this page.",
-  "how.notCloud": "It sends nothing anywhere. Your data stays on this device.",
+  "how.notCloud":
+    "It sends nothing on its own. Your data stays on this device unless you share or export it.",
   "how.back": "Back to the app",
+  "how.nav.label": "Steps on this page",
+  "how.nav.inputs": "What you enter",
+  "how.nav.sources": "Where numbers come from",
+  "how.nav.demand": "Hidden demand",
+  "how.nav.suggest": "Suggested portions",
+  "how.nav.result": "What you see",
+  "how.nav.accuracy": "Accuracy",
+  "how.inputsTitle": "1. What you tell FOODOO",
+  "how.inputsLead":
+    "FOODOO has no food database and no nutrition figures. It starts from what you enter about your own stall.",
+  "how.input.menusTitle": "Menus",
+  "how.input.menusBody":
+    "Name, selling price, cost to cook and usual portions. Set once, change any time.",
+  "how.input.hoursTitle": "Busy hours",
+  "how.input.hoursBody": "Mark each opening hour as quiet, normal or busy.",
+  "how.input.nightTitle": "Each day",
+  "how.input.nightBody":
+    "Tap Sold out during service, or ring up sales in Register mode. At night, enter the leftovers.",
+  "how.input.unusualTitle": "Unusual days",
+  "how.input.unusualBody":
+    "Mark a rainy day or a holiday as unusual so it does not shape later suggestions.",
+  "how.sourcesTitle": "2. Where each number comes from",
+  "how.sourcesLead":
+    "Nothing comes from outside your phone. Each number is either typed by you or worked out by a fixed rule.",
+  "how.sources.col.number": "Number",
+  "how.sources.col.from": "Comes from",
+  "how.sources.col.kind": "Kind",
+  "how.kind.entered": "You entered",
+  "how.kind.calculated": "Calculated",
+  "how.source.cooked": "Portions cooked",
+  "how.source.cookedFrom":
+    "The morning plan: suggested first, then edited by you.",
+  "how.source.soldOut": "Sold-out time",
+  "how.source.soldOutFrom":
+    "Your tap in Service, or the last sale in Register mode.",
+  "how.source.leftover": "Leftover portions",
+  "how.source.leftoverFrom": "You, when you close the day.",
+  "how.source.demand": "People who wanted a menu",
+  "how.source.demandFrom":
+    "Cooked minus leftover. If the menu sold out, an estimate from the busy hours.",
+  "how.source.suggestion": "Suggested portions",
+  "how.source.suggestionFrom": "Past demand, with your price and cost.",
+  "how.source.money": "Money figures",
+  "how.source.moneyFrom": "Your prices and costs as they are today.",
+  "how.demandTry": "Move the sold-out time and watch the estimate change.",
+  "how.demandSlider": "Sold out at",
+  "how.ruleNow.scaled":
+    "Rule in use: the busy hours scale the {cooked} sold portions up to a whole day.",
+  "how.ruleNow.late":
+    "Rule in use: it sold out at closing time, so wanted = cooked ({cooked}).",
+  "how.ruleNow.capped":
+    "Rule in use: the cap. Almost nobody had arrived yet, so the guess stops at {cap}.",
+  "how.suggestTry":
+    "Change what one portion costs to cook and see how the suggestion moves.",
+  "how.costSlider": "Cost to cook one portion",
+  "how.suggestPrice": "Selling price in the example: {price}.",
+  "how.resultTitle": "5. What you see in the app",
+  "how.resultBody":
+    "On the Plan screen, each menu card shows the suggested portions with a one-line reason, like the one in step 4.",
+  "how.resultMore":
+    "The reason says how many past days were used, how many of them sold out or had leftovers, and how the number compares with last time.",
+  "how.resultLoop":
+    "After you cook and close the day, the real numbers go back into step 3 and tomorrow's suggestion is worked out again.",
+  "how.accuracyTitle": "6. How accurate is this?",
+  "how.accuracyLead":
+    "FOODOO states no accuracy percentage. It has not been tested with real stalls. The rules were tried only on simulated stalls, and those results describe the simulation, not your warung.",
+  "how.affectTitle": "What makes it less accurate",
+  "how.affect1":
+    "Fewer than 5 days of history: the suggestion is only a starting point.",
+  "how.affect2":
+    "A missed or guessed sell-out time: the demand is then an estimate.",
+  "how.affect3": "Unusual days that were not marked.",
+  "how.affect4": "Busy hours that do not match your real day.",
+  "how.affect5":
+    "Changed prices or costs: money figures use today's values, also for past days.",
+  "how.improveTitle": "What you can do",
+  "how.improve1": "Enter the leftovers every night.",
+  "how.improve2": "Confirm the sell-out time when you can.",
+  "how.improve3": "Mark unusual days.",
+  "how.improve4": "Adjust the busy hours in Settings.",
+  "check.title": "Suggestions against what happened",
+  "check.lead":
+    "For each closed normal day with a suggestion made from history, FOODOO compares the suggestion with how many people wanted that menu. Only the last 28 days are used.",
+  "check.empty":
+    "Not enough days yet: {count} of {min} days checked. The check appears once {min} days with a suggestion made from history have been closed.",
+  "check.days": "Days checked",
+  "check.error": "Average miss",
+  "check.errorValue": "{value} portions",
+  "check.covered": "Suggestion was enough",
+  "check.coveredValue": "{value}% of days",
+  "check.target":
+    "Aim: {value}% of days. Your price and cost set this aim, because FOODOO does not try to cover every day.",
+  "check.overUnder":
+    "Above what people wanted on {over} days, below on {under} days.",
+  "check.estimateNote":
+    "On sold-out days, how many people wanted the menu is itself an estimate.",
+  "check.scopeNote":
+    "This checks your own records. It is not a promise about tomorrow.",
   "close.howLink": "How is this worked out?",
   "settings.about.how": "How FOODOO calculates",
   "settings.data.storageKept":
@@ -523,7 +655,7 @@ export const en = {
     "No login, no server, no customer data. Export or delete everything at any time.",
   "landing.closingTitle": "Ready to try it?",
   "landing.closingBody":
-    "Start with the demo stall at the top of this page, or set up your own menus.",
+    "Set up your own menus on this phone. No account needed.",
   "landing.installHint":
     "Tip: use your browser's “Add to Home screen” to open FOODOO like an app.",
   "settings.about.landing": "About FOODOO",
@@ -532,4 +664,193 @@ export const en = {
   "landing.exampleTitle": "What you will see",
   "landing.exampleCooked": "Cooked",
   "landing.exampleSoldOut": "Sold out at",
+  "landing.pageTitle": "Daily portion planning",
+  "landing.eyebrow": "For warung and small food stalls",
+  "landing.nav.label": "Page sections",
+  "landing.nav.menu": "Menu",
+  "landing.nav.problem": "The problem",
+  "landing.nav.loop": "How it works",
+  "landing.nav.ecosystem": "Ecosystem",
+  "landing.nav.trust": "Trust",
+  "landing.eco.title": "One loop, five connected parts",
+  "landing.eco.lead":
+    "FOODOO is for owners of warung and small food stalls who decide portions by feel. No part stands alone: what you record in one becomes the input of the next.",
+  "landing.eco.passes": "Passes on:",
+  "landing.eco.setupTitle": "Setup",
+  "landing.eco.setupBody": "Menus, prices, costs and busy hours, entered once.",
+  "landing.eco.setupOut":
+    "the numbers every suggestion and estimate is built on.",
+  "landing.eco.planTitle": "Plan",
+  "landing.eco.planBody": "Suggests portions for each menu, with a reason.",
+  "landing.eco.planOut": "the portions you cook, after your edits.",
+  "landing.eco.serviceTitle": "Service and Register",
+  "landing.eco.serviceBody":
+    "One tap when a menu sells out, or sales rung up in Register mode.",
+  "landing.eco.serviceOut": "the time customers could no longer be served.",
+  "landing.eco.closeTitle": "Close",
+  "landing.eco.closeBody": "Leftovers, and the sell-out time if it was missed.",
+  "landing.eco.closeOut":
+    "how many people wanted each menu, counted or estimated.",
+  "landing.eco.historyTitle": "History",
+  "landing.eco.historyBody":
+    "Past days, the weekly summary and a check of suggestions against what happened.",
+  "landing.eco.historyOut": "closed normal days that shape tomorrow's plan.",
+  "landing.eco.loop":
+    "Then the loop starts again with a better-informed morning plan.",
+  "landing.trust.title": "What FOODOO claims, and what it does not",
+  "landing.trust.lead":
+    "A stall owner needs numbers that can be checked. These are the limits.",
+  "landing.trust.estimateTitle": "Estimates are labelled",
+  "landing.trust.estimateBody":
+    "When a menu sold out, how many people wanted it is a guess from your busy hours. It always carries the word estimate.",
+  "landing.trust.simulatedTitle": "Tested on simulated stalls only",
+  "landing.trust.simulatedBody":
+    "The backtest and the demo stalls use made-up data. FOODOO has not been tested with real stall owners, so it states no accuracy percentage.",
+  "landing.trust.yoursTitle": "Suggestions are starting points",
+  "landing.trust.yoursBody":
+    "You change every number before cooking. FOODOO does not promise more profit or fewer leftovers for your stall.",
+  "landing.trust.rulesTitle": "No hidden model",
+  "landing.trust.rulesBody":
+    "No AI model and no server. The same fixed rules are walked through, step by step, on the page below.",
+  "landing.nav.team": "Team",
+  "landing.nav.openApp": "Open the app",
+  "landing.cta.launch": "Launch Demo App",
+  "landing.cta.continue": "Continue to the app",
+  "landing.cta.setup": "Set up my own stall",
+  "landing.cta.note":
+    "Opens a stall with made-up data and a short guided tutorial. Nothing leaves this device.",
+  "landing.try.eyebrow": "Try it now",
+  "landing.try.title": "Explore the interactive demo",
+  "landing.try.lead":
+    "A complete stall with made-up data. Launch it and a short tutorial walks you through one day.",
+  "landing.try.openTitle": "A stall that is ready",
+  "landing.try.openBody":
+    "Made-up menus and weeks of made-up history, already on this device.",
+  "landing.try.tourTitle": "A guided tutorial",
+  "landing.try.tourBody":
+    "Seven short steps from the morning plan to the weekly result. Skip or replay it any time.",
+  "landing.try.freeTitle": "Then explore freely",
+  "landing.try.freeBody":
+    "Change numbers, mark sell-outs, close the day, or switch to another demo stall.",
+  "landing.problemLead":
+    "Cook too much and money is wasted. Cook too little and customers leave, and the records never show how many.",
+  "landing.loopLead": "Four small moments a day, each only a few taps.",
+  "landing.seeEyebrow": "From pot to plan",
+  "landing.seeLead":
+    "One sold-out dish, followed from service to the next morning. The numbers are an example, worked out by the app's own rules.",
+  "landing.preview.service": "One tap the moment the pot is empty.",
+  "landing.preview.close":
+    "At night FOODOO estimates how many people wanted it.",
+  "landing.preview.next":
+    "Later suggestions learn from this estimate, not only the {cooked} portions you sold.",
+  "landing.whyEyebrow": "What sets it apart",
+  "landing.explorer.title": "When did it sell out?",
+  "landing.explorer.cooked": "{cooked} portions cooked",
+  "landing.explorer.legendSold": "Customers before the sell-out",
+  "landing.explorer.legendMissed": "Customers after: missing from sales",
+  "landing.explorer.arrived": "Customers arrived by then",
+  "landing.explorer.hint":
+    "Drag the slider. Same rules as the app, on an example stall.",
+  "landing.teamTitle": "The team behind FOODOO",
+  "landing.teamBody":
+    "Calon Mantu Idaman, building for STACK 2026 by GDGoC ITB, Case 2: Stronger Communities and Everyday Services.",
+  "landing.team.domain": "Demand estimates, suggestions and backtest",
+  "landing.team.data": "On-device data, export and import",
+  "landing.team.screens": "Screens and components",
+  "landing.team.platform":
+    "Offline app, languages, accessibility, tests and deployment",
+  "landing.footerNote": "What you enter stays on your device.",
+  "landing.footerLinks": "More about FOODOO",
+  "today.hint.plan":
+    "Check each suggested number, change what you like, then save.",
+  "today.hint.service": "When a menu runs out, tap it so the time is kept.",
+  "today.hint.close":
+    "Count what is left so later suggestions can learn from today.",
+  "tour.label": "Tutorial",
+  "tour.back": "Back",
+  "tour.close": "Close tutorial",
+  "tour.skipAll": "Skip tutorial",
+  "tour.tryIt": "Press the highlighted item to continue.",
+  "tour.card.title": "Walk through a full day",
+  "tour.card.body":
+    "Seven short steps through one full day: plan, sell, close and review.",
+  "tour.progress": "Step {step} of {total}",
+  "tour.next": "Next",
+  "tour.finish": "Finish",
+  "tour.goThere": "Take me there",
+  "tour.replay": "Replay tutorial",
+  "tour.start": "Start tutorial",
+  "tour.notNow": "Not now",
+  "tour.register": "Try the register",
+  "tour.sim": "Try the simulation",
+  "tour.intro.title": "One day in 7 steps",
+  "tour.intro.body":
+    "Plan, sell, close, then see the result. The demo restarts at the morning, and its data is made up.",
+  "tour.suggestion.title": "A suggestion with a reason",
+  "tour.suggestion.body":
+    "Each card shows how many portions to cook and why. Change a number with + and −.",
+  "tour.accept.title": "Save the plan",
+  "tour.accept.body": "Press Accept all to save today's portions.",
+  "tour.toService.title": "Open selling",
+  "tour.toService.body": "Press Sales in the menu.",
+  "tour.soldOut.title": "A menu runs out",
+  "tour.soldOut.body":
+    "Tap a menu to record when it sold out. Undo stays for 10 seconds.",
+  "tour.toClose.title": "Close the day",
+  "tour.toClose.body": "Press Close in the menu.",
+  "tour.close.title": "Count what is left",
+  "tour.close.body":
+    "Enter what is left of each menu, press Close day, then Save all.",
+  "tour.toHistory.title": "See the result",
+  "tour.toHistory.body":
+    "Press History to see leftovers, sell-outs and estimated lost sales.",
+  "tour.outro.title": "That is the daily loop",
+  "tour.outro.body":
+    "Tomorrow's suggestions have already learned from today. You can also try these two.",
+  "sim.title": "Hourly simulation",
+  "sim.cardBody":
+    "Watch simulated customers arrive hour by hour and see the analysis update.",
+  "sim.open": "Open simulation",
+  "sim.note":
+    "Simulation on made-up demo data. Nothing here is saved to the stall.",
+  "sim.emptyTitle": "The simulation needs a demo stall",
+  "sim.emptyBody": "Load a demo stall with at least one active menu.",
+  "sim.day": "Day {day}: {date}",
+  "sim.hours": "{done} of {total} hours simulated",
+  "sim.dayDone": "Day closed. The next suggestions use it.",
+  "sim.play": "Play",
+  "sim.pause": "Pause",
+  "sim.nextHour": "Next hour",
+  "sim.nextDay": "Next day",
+  "sim.finishDay": "Finish day",
+  "sim.restart": "Restart",
+  "sim.hourTitle": "Activity {from} to {to}",
+  "sim.customers": "Customers",
+  "sim.sold": "Sold",
+  "sim.missed": "Turned away",
+  "sim.turnedAway": "Sold out",
+  "sim.transactions": "Transactions this hour",
+  "sim.byHour": "Today by hour",
+  "sim.col.hour": "Hour",
+  "sim.col.sales": "Sales",
+  "sim.col.estimate": "Demand (estimate)",
+  "sim.col.truth": "Simulated demand",
+  "sim.stock": "Stock",
+  "sim.truthNote":
+    "Simulated demand is known only inside the simulation. A real stall sees only the estimate.",
+  "sim.analysis": "Analysis",
+  "sim.pattern": "Customers per hour, average per simulated day",
+  "sim.peak": "Busiest hour starts at {from}.",
+  "sim.barValue": "{sold} sold, {missed} turned away",
+  "sim.patternEmpty": "Run at least one hour to see the pattern.",
+  "sim.menus": "Menus by profit per day",
+  "sim.next": "Cook next: {qty} portions",
+  "sim.menuStats":
+    "Profit per day {profit}. Sold out {soldOut} of {days} days. Average left over {leftover}. Average demand {demand} (estimate).",
+  "sim.menusNote":
+    "Based on the last 14 normal closed days of each menu. Only menus already on the stall are compared.",
+  "sim.signal.loss": "Losing money",
+  "sim.signal.sellsOut": "Often sells out",
+  "sim.signal.leftOver": "Often left over",
+  "sim.signal.steady": "Steady",
 } as const;

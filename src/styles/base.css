@@ -1,3 +1,4 @@
+/* src/styles/base.css */
 *,
 *::before,
 *::after {
@@ -6,17 +7,29 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 104px;
+  scroll-padding-bottom: 200px;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--cream);
+  min-height: 100dvh;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: var(--text-md);
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body:has(.sheet-backdrop) {
+  overflow: hidden;
 }
 
 h1,
@@ -24,8 +37,9 @@ h2,
 h3 {
   margin: 0;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 h1 {
@@ -42,12 +56,13 @@ h3 {
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 a {
   color: var(--navy);
-  font-weight: 600;
-  text-underline-offset: 3px;
+  font-weight: 700;
+  text-underline-offset: 4px;
 }
 
 button,
@@ -58,12 +73,18 @@ textarea {
   color: inherit;
 }
 
+::selection {
+  background: var(--orange-100);
+  color: var(--ink);
+}
+
 :focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;
 }
 
-main:focus {
+main:focus,
+h1:focus {
   outline: none;
 }
 
@@ -85,9 +106,8 @@ main:focus {
   left: var(--space-2);
   z-index: 100;
   padding: var(--space-3) var(--space-4);
-  border: var(--border);
   border-radius: var(--radius-sm);
-  background: var(--yellow);
+  background: var(--orange);
   color: var(--ink);
   font-weight: 700;
   transform: translateY(-200%);
@@ -101,7 +121,7 @@ main:focus {
   font-family: var(--font-num);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -111,10 +131,12 @@ main:focus {
     transition: none !important;
     animation: none !important;
   }
-}
 
-h1:focus {
-  outline: none;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -122,13 +144,5 @@ h1:focus {
   ::view-transition-new(root) {
     animation-duration: var(--dur-base);
     animation-timing-function: var(--ease-out);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
   }
 }

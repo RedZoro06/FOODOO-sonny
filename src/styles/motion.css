@@ -1,0 +1,501 @@
+/* src/styles/motion.css */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site) {
+    scroll-behavior: smooth;
+  }
+
+  .btn,
+  .icon-btn,
+  .service-tile,
+  .stepper__btn,
+  .launcher__stall,
+  .launcher__moment,
+  .busy__cell,
+  .segmented__option,
+  .toast__action,
+  .feature-card,
+  .feature-card__icon,
+  .team__card,
+  .team__initials,
+  .day-row,
+  .jump a,
+  .nav-link,
+  .site-nav a,
+  .sidebar__about,
+  .field input,
+  .skip-link {
+    transition:
+      transform var(--dur-fast) var(--ease-out),
+      background-color var(--dur-base) var(--ease-std),
+      border-color var(--dur-base) var(--ease-std),
+      box-shadow var(--dur-base) var(--ease-std),
+      color var(--dur-base) var(--ease-std);
+  }
+
+  .btn:active:not(:disabled),
+  .icon-btn:active,
+  .service-tile:active:not(:disabled),
+  .stepper__btn:active:not(:disabled),
+  .launcher__stall:active,
+  .launcher__moment:active:not(:disabled),
+  .busy__cell:active,
+  .segmented__option:active,
+  .toast__action:active {
+    transform: scale(0.97);
+  }
+
+  .btn .icon {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .btn:hover:not(:disabled) .icon {
+    transform: translateX(3px);
+  }
+
+  .screen__main > *,
+  .card-grid > *,
+  .service-grid > *,
+  .sheet .launcher__stalls > *,
+  .launcher__moments > * {
+    animation: rise var(--dur-enter) var(--ease-out) backwards;
+  }
+
+  :is(.screen__main, .card-grid, .service-grid, .launcher__moments)
+    > :nth-child(2) {
+    animation-delay: var(--dur-stagger);
+  }
+
+  :is(.screen__main, .card-grid, .service-grid, .launcher__moments)
+    > :nth-child(3) {
+    animation-delay: calc(var(--dur-stagger) * 2);
+  }
+
+  :is(.screen__main, .card-grid, .service-grid, .launcher__moments)
+    > :nth-child(n + 4) {
+    animation-delay: calc(var(--dur-stagger) * 3);
+  }
+
+  .hero__copy > *,
+  .explorer {
+    animation: settle var(--dur-enter) var(--ease-out) backwards;
+  }
+
+  .hero__copy > :nth-child(2) {
+    animation-delay: var(--dur-stagger);
+  }
+
+  .hero__copy > :nth-child(3) {
+    animation-delay: calc(var(--dur-stagger) * 2);
+  }
+
+  .hero__copy > :nth-child(n + 4),
+  .explorer {
+    animation-delay: calc(var(--dur-stagger) * 3);
+  }
+
+  .hero__accent {
+    animation: underline var(--dur-sweep) var(--ease-out) var(--dur-enter)
+      backwards;
+  }
+
+  .hero__loop-track {
+    stroke-dasharray: 100;
+    animation: draw var(--dur-draw) var(--ease-out) backwards;
+  }
+
+  .hero__loop-spark {
+    animation: lap var(--dur-draw) var(--ease-std) var(--dur-enter) backwards;
+  }
+
+  .explorer__bar {
+    animation: grow var(--dur-sweep) var(--ease-spring) backwards;
+    transform-origin: bottom;
+  }
+
+  .explorer__hour:nth-child(even) .explorer__bar {
+    animation-delay: var(--dur-slow);
+  }
+
+  .explorer__hour:nth-child(odd) .explorer__bar {
+    animation-delay: var(--dur-base);
+  }
+
+  .launcher__stall:has(input:checked) input {
+    animation: pop var(--dur-slow) var(--ease-spring);
+  }
+
+  .launcher__icon {
+    animation: pop var(--dur-enter) var(--ease-spring) var(--dur-base) backwards;
+  }
+
+  .explorer__fill {
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .site-nav--open {
+    animation: rise var(--dur-slow) var(--ease-out);
+  }
+
+  .loop__arc {
+    animation: appear var(--dur-enter) var(--ease-out) backwards;
+  }
+
+  .loop__arc:nth-child(2) {
+    animation-delay: var(--dur-base);
+  }
+
+  .loop__arc:nth-child(3) {
+    animation-delay: var(--dur-enter);
+  }
+
+  .tab-bar .nav-link::before {
+    transform: scaleX(0.4);
+    transition:
+      transform var(--dur-slow) var(--ease-out),
+      opacity var(--dur-base) var(--ease-std);
+  }
+
+  .tab-bar .nav-link[aria-current="page"]::before {
+    transform: none;
+  }
+
+  .nav-link[aria-current="page"] .icon,
+  .toast > .icon,
+  .closed-card__mark {
+    animation: pop var(--dur-enter) var(--ease-spring) backwards;
+  }
+
+  .chip {
+    animation: pop var(--dur-slow) var(--ease-spring);
+  }
+
+  .service-tile .stamp {
+    animation: stamp var(--dur-enter) var(--ease-spring) backwards;
+  }
+
+  .stockbar__fill {
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  .toast {
+    animation: rise var(--dur-slow) var(--ease-out);
+  }
+
+  .toast--timed::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--orange);
+    transform-origin: left;
+    animation: drain var(--toast-ms) linear forwards;
+  }
+
+  .progress__bar::-webkit-progress-value {
+    transition: width var(--dur-slow) var(--ease-out);
+  }
+
+  .menu-status > *,
+  .money > * {
+    animation: rise var(--dur-enter) var(--ease-out) backwards;
+  }
+
+  .nav-link__now {
+    animation: pop var(--dur-enter) var(--ease-spring) backwards;
+  }
+
+  .sheet-backdrop {
+    animation: appear var(--dur-base) var(--ease-std);
+  }
+
+  .sheet {
+    animation: sheet-up var(--dur-enter) var(--ease-out);
+  }
+
+  .bars__bar {
+    animation: grow var(--dur-enter) var(--ease-out) backwards;
+    transform-origin: bottom;
+  }
+
+  .how-bars__bar {
+    animation: stretch var(--dur-enter) var(--ease-out) backwards;
+    transform-origin: left;
+  }
+
+  .welcome__loader::after {
+    animation: slide 1.2s var(--ease-std) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .feature-card:hover .feature-card__icon,
+  .team__card:hover .team__initials {
+    transform: rotate(-8deg) scale(1.1);
+  }
+
+  .service-tile:hover:not(:disabled, :active),
+  .launcher__stall:hover:not(:active),
+  .launcher__moment:hover:not(:disabled, :active),
+  .feature-card:hover,
+  .team__card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -3px;
+      left: 0;
+      height: 3px;
+      background: var(--orange);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll();
+    }
+
+    .header {
+      animation: edge linear both;
+      animation-timeline: scroll();
+      animation-range: 0 40px;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .band__head,
+    .features > *,
+    .preview > *,
+    .launcher__stalls > *,
+    .team > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    :is(.features, .team, .preview, .launcher__stalls) > :nth-child(2) {
+      animation-range: entry 0% entry 85%;
+    }
+
+    :is(.features, .team, .preview, .launcher__stalls) > :nth-child(3) {
+      animation-range: entry 0% entry 100%;
+    }
+
+    :is(.features, .team, .preview, .launcher__stalls) > :nth-child(n + 4) {
+      animation-range: entry 0% entry 115%;
+    }
+
+    .preview__screen,
+    .closing {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+@keyframes underline {
+  from {
+    background-size: 0 3px;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+@keyframes lap {
+  from {
+    stroke-dashoffset: 114;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes unfold {
+  from {
+    rotate: -2.5deg;
+    scale: 0.94;
+  }
+}
+
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes edge {
+  to {
+    box-shadow: 0 1px 0 var(--line);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes reveal {
+  from {
+    translate: 0 24px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.5) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes stretch {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site,
+  .start {
+    transition:
+      opacity var(--dur-slow) var(--ease-std),
+      transform var(--dur-slow) var(--ease-out);
+  }
+
+  .is-leaving .site,
+  .is-leaving .start {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.992);
+  }
+
+  .layout {
+    animation: appear var(--dur-enter) var(--ease-std) backwards;
+  }
+
+  .start__main > * {
+    animation: settle var(--dur-enter) var(--ease-out) backwards;
+  }
+
+  .start__main > :nth-child(2) {
+    animation-delay: var(--dur-stagger);
+  }
+
+  .start__main > :nth-child(3) {
+    animation-delay: calc(var(--dur-stagger) * 2);
+  }
+
+  .start__main > :nth-child(n + 4) {
+    animation-delay: calc(var(--dur-stagger) * 3);
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      100deg,
+      var(--sunken) 30%,
+      var(--paper) 50%,
+      var(--sunken) 70%
+    );
+    background-size: 220% 100%;
+    animation: shimmer 1.4s var(--ease-std) infinite;
+  }
+
+  .tour__veil,
+  .tour__card {
+    animation: appear var(--dur-slow) var(--ease-std) backwards;
+  }
+
+  .tour__ring {
+    transition:
+      top var(--dur-slow) var(--ease-out),
+      left var(--dur-slow) var(--ease-out),
+      width var(--dur-slow) var(--ease-out),
+      height var(--dur-slow) var(--ease-out);
+    animation: appear var(--dur-slow) var(--ease-std) backwards;
+  }
+
+  .tour__content {
+    animation: rise var(--dur-slow) var(--ease-out) backwards;
+  }
+
+  .tour__dot {
+    transition: background-color var(--dur-base) var(--ease-std);
+  }
+
+  .tour__close,
+  .tour__end,
+  .sidebar__tour {
+    transition:
+      background-color var(--dur-base) var(--ease-std),
+      color var(--dur-base) var(--ease-std);
+  }
+
+  .tour__ring--free {
+    animation: none;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}

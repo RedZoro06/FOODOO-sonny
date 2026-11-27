@@ -4,10 +4,11 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useT } from "../i18n/index.ts";
 import { Welcome } from "../screens/Welcome.tsx";
 import { registerPwa } from "./registerPwa.ts";
+import { EntryGate } from "./EntryGate.tsx";
 import { RequireStall } from "./RequireStall.tsx";
-import { RootRedirect } from "./RootRedirect.tsx";
 import { useToast } from "./toast.ts";
 import { Splash } from "../components/Splash.tsx";
+import { Tour } from "../components/Tour.tsx";
 
 const Close = lazy(() =>
   import("../screens/Close.tsx").then((m) => ({ default: m.Close })),
@@ -30,11 +31,17 @@ const Plan = lazy(() =>
 const Sales = lazy(() =>
   import("../screens/Sales.tsx").then((m) => ({ default: m.Sales })),
 );
+const Start = lazy(() =>
+  import("../screens/Start.tsx").then((m) => ({ default: m.Start })),
+);
 const Today = lazy(() =>
   import("../screens/Today.tsx").then((m) => ({ default: m.Today })),
 );
 const Settings = lazy(() =>
   import("../screens/Settings.tsx").then((m) => ({ default: m.Settings })),
+);
+const Simulate = lazy(() =>
+  import("../screens/Simulate.tsx").then((m) => ({ default: m.Simulate })),
 );
 const SetupHours = lazy(() =>
   import("../screens/SetupHours.tsx").then((m) => ({ default: m.SetupHours })),
@@ -48,12 +55,12 @@ export function App() {
   const toast = useToast();
 
   const announce = useRef(() => {
-    toast.show(t("app.offlineReady"));
+    toast.show(t("app.offlineReady"), { background: true });
   });
 
   useEffect(() => {
     announce.current = () => {
-      toast.show(t("app.offlineReady"));
+      toast.show(t("app.offlineReady"), { background: true });
     };
   }, [toast, t]);
 
@@ -70,27 +77,43 @@ export function App() {
       </a>
       <Suspense fallback={<Splash />}>
         <Routes>
-          <Route path="/" element={<RootRedirect />} />
-          <Route path="/welcome" element={<Welcome />} />
+          <Route path="/" element={<Welcome />} />
+          <Route
+            path="/start"
+            element={
+              <EntryGate>
+                <Start />
+              </EntryGate>
+            }
+          />
           <Route path="/how" element={<HowItWorks />} />
-          <Route path="/about" element={<Welcome about />} />
           <Route
             path="/setup/menus"
             element={
-              <RequireStall>
-                <SetupMenus />
-              </RequireStall>
+              <EntryGate>
+                <RequireStall>
+                  <SetupMenus />
+                </RequireStall>
+              </EntryGate>
             }
           />
           <Route
             path="/setup/hours"
             element={
-              <RequireStall>
-                <SetupHours />
-              </RequireStall>
+              <EntryGate>
+                <RequireStall>
+                  <SetupHours />
+                </RequireStall>
+              </EntryGate>
             }
           />
-          <Route element={<Layout />}>
+          <Route
+            element={
+              <EntryGate>
+                <Layout />
+              </EntryGate>
+            }
+          >
             <Route path="/today" element={<Today />} />
             <Route path="/plan" element={<Plan />} />
             <Route path="/service" element={<Sales />} />
@@ -99,10 +122,12 @@ export function App() {
             <Route path="/history" element={<History />} />
             <Route path="/day/:date" element={<DayDetail />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/simulate" element={<Simulate />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+      <Tour />
     </>
   );
 }

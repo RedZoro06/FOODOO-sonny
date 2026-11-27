@@ -175,7 +175,7 @@
       "shot": "18-history",
       "lowContrast": [],
       "horizontalScroll": false,
-      "scrollWidth": 478,
+      "scrollWidth": 360,
       "smallTargets": [],
       "fontSizes": [12, 14, 16, 20, 24, 28],
       "clipped": []
@@ -425,7 +425,7 @@
       "shot": "18-history",
       "lowContrast": [],
       "horizontalScroll": false,
-      "scrollWidth": 478,
+      "scrollWidth": 390,
       "smallTargets": [],
       "fontSizes": [12, 14, 16, 20, 24, 28],
       "clipped": []
@@ -1255,7 +1255,7 @@
       "shot": "01-welcome",
       "lowContrast": [],
       "horizontalScroll": false,
-      "scrollWidth": 335,
+      "scrollWidth": 320,
       "smallTargets": [],
       "fontSizes": [12, 14, 16, 20, 32],
       "clipped": []
@@ -1265,7 +1265,7 @@
       "shot": "02-about",
       "lowContrast": [],
       "horizontalScroll": false,
-      "scrollWidth": 335,
+      "scrollWidth": 320,
       "smallTargets": [],
       "fontSizes": [12, 14, 16, 20, 32],
       "clipped": []
@@ -1315,7 +1315,7 @@
       "shot": "07-demo-picker",
       "lowContrast": [],
       "horizontalScroll": false,
-      "scrollWidth": 335,
+      "scrollWidth": 320,
       "smallTargets": [],
       "fontSizes": [12, 14, 16, 20, 32],
       "clipped": []
@@ -1327,7 +1327,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24, 28],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24, 28],
       "clipped": []
     },
     {
@@ -1337,7 +1337,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1347,7 +1347,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1357,7 +1357,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24, 28],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24, 28],
       "clipped": []
     },
     {
@@ -1367,7 +1367,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1377,7 +1377,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1387,7 +1387,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": ["input \"\" 24x24"],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1397,7 +1397,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": ["input \"\" 24x24"],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1407,7 +1407,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1417,7 +1417,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24, 28],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24, 28],
       "clipped": []
     },
     {
@@ -1425,9 +1425,9 @@
       "shot": "18-history",
       "lowContrast": [],
       "horizontalScroll": false,
-      "scrollWidth": 478,
+      "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24, 28],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24, 28],
       "clipped": []
     },
     {
@@ -1437,7 +1437,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1447,7 +1447,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": ["input \"\" 1x1"],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1477,7 +1477,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24, 28],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24, 28],
       "clipped": []
     },
     {
@@ -1487,7 +1487,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     },
     {
@@ -1497,7 +1497,7 @@
       "horizontalScroll": false,
       "scrollWidth": 320,
       "smallTargets": [],
-      "fontSizes": [12, 14, 16, 20, 24],
+      "fontSizes": [12, 12.8, 14, 16, 20, 24],
       "clipped": []
     }
   ],

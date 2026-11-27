@@ -2,13 +2,16 @@
 import { Link } from "react-router-dom";
 import { useStallStamp } from "../app/useStallStamp.ts";
 import { Button } from "../components/Button.tsx";
+import { DemoCards } from "../components/DemoCards.tsx";
 import { EmptyState } from "../components/EmptyState.tsx";
 import { LoopProgress } from "../components/LoopProgress.tsx";
 import { Screen } from "../components/Screen.tsx";
+import { TodayMenus } from "../components/TodayMenus.tsx";
 import { WeekStats } from "../components/WeekStats.tsx";
 import { useHistory, useMenus, useStall, useTodayState } from "../db/hooks.ts";
 import { incompleteDays } from "../domain/close.ts";
 import { weeklyMetrics } from "../domain/metrics.ts";
+import { weeklyMoney } from "../domain/money.ts";
 import { summarizeDay, todayPhase, type Phase } from "../domain/phase.ts";
 import { formatLongDate } from "../i18n/format.ts";
 import { useI18n, type MessageKey } from "../i18n/index.ts";
@@ -83,8 +86,13 @@ export function Today() {
   return (
     <Screen title={t("today.title")}>
       <section className="card today">
+        <div className="today__intro">
+          {stall.name === "" ? null : <p className="eyebrow">{stall.name}</p>}
+          <p className="today__hint">
+            {t(phase === "done" ? "today.doneNote" : `today.hint.${phase}`)}
+          </p>
+        </div>
         <LoopProgress phase={phase} />
-        {phase === "done" ? <p>{t("today.doneNote")}</p> : null}
         {action.to === null ? (
           <Button wide disabled>
             {t(action.label)}
@@ -114,6 +122,16 @@ export function Today() {
           </div>
         </dl>
       </section>
+      <DemoCards />
+      <TodayMenus
+        heading={[stall.name, formatLongDate(date, language)]
+          .filter((part) => part !== "")
+          .join(" · ")}
+        rows={today.menuDays}
+        nameOf={(menuId) =>
+          menus.find((menu) => menu.id === menuId)?.name ?? menuId
+        }
+      />
       {history === undefined ? null : (
         <section className="card panel" aria-labelledby="today-week">
           <div className="panel__head">
@@ -124,6 +142,7 @@ export function Today() {
           </div>
           <WeekStats
             metrics={weeklyMetrics(history.menuDays, history.days, date)}
+            money={weeklyMoney(history.menuDays, history.days, menus, date)}
           />
         </section>
       )}

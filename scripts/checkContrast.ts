@@ -8,60 +8,45 @@ interface Pair {
   min: number;
 }
 
+function pair(text: string, background: string, use: string, min = 4.5): Pair {
+  return { text, background, use, min };
+}
+
 const PAIRS: Pair[] = [
-  { text: "ink", background: "cream", use: "body text on page", min: 4.5 },
-  { text: "ink", background: "paper", use: "body text on cards", min: 4.5 },
-  {
-    text: "muted",
-    background: "cream",
-    use: "secondary text on page",
-    min: 4.5,
-  },
-  {
-    text: "muted",
-    background: "paper",
-    use: "secondary text on cards",
-    min: 4.5,
-  },
-  {
-    text: "ink",
-    background: "yellow",
-    use: "selected tab, sticker, chips",
-    min: 4.5,
-  },
-  { text: "ink", background: "sky", use: "estimate tag, info note", min: 4.5 },
-  { text: "ink", background: "mint", use: "closed badge", min: 4.5 },
-  {
-    text: "ink",
-    background: "orange",
-    use: "primary button, sold-out tile",
-    min: 4.5,
-  },
-  { text: "paper", background: "navy", use: "toast, logo letters", min: 4.5 },
-  { text: "navy", background: "cream", use: "links on page", min: 4.5 },
-  { text: "navy", background: "paper", use: "links on cards", min: 4.5 },
-  { text: "danger", background: "paper", use: "error text on cards", min: 4.5 },
-  { text: "danger", background: "cream", use: "error text on page", min: 4.5 },
-  { text: "paper", background: "danger", use: "danger button label", min: 4.5 },
-  {
-    text: "line-strong",
-    background: "paper",
-    use: "input borders (UI component)",
-    min: 3,
-  },
-  {
-    text: "line-strong",
-    background: "cream",
-    use: "borders on page (UI component)",
-    min: 3,
-  },
-  {
-    text: "navy",
-    background: "yellow",
-    use: "focus ring on selected tab",
-    min: 3,
-  },
-  { text: "navy", background: "cream", use: "focus ring on page", min: 3 },
+  pair("ink", "bg", "body text on page"),
+  pair("ink", "paper", "body text on cards"),
+  pair("ink", "sunken", "text on inset panels"),
+  pair("muted", "bg", "secondary text on page"),
+  pair("muted", "paper", "secondary text on cards"),
+  pair("muted", "sunken", "secondary text on inset panels"),
+  pair("ink", "orange", "primary button, sold-out tile"),
+  pair("ink", "orange-600", "primary button hover"),
+  pair("ink", "orange-100", "selected chip, edited tag"),
+  pair("ink", "orange-50", "highlighted panel"),
+  pair("orange-800", "bg", "eyebrow label on page"),
+  pair("orange-800", "paper", "eyebrow label on cards"),
+  pair("on-dark", "navy", "toast, dark cards"),
+  pair("on-dark", "navy-900", "hero, sidebar"),
+  pair("on-dark", "navy-700", "hover on dark"),
+  pair("on-dark-muted", "navy", "secondary text on dark cards"),
+  pair("on-dark-muted", "navy-900", "secondary text on hero"),
+  pair("orange", "navy-900", "accent text on hero"),
+  pair("orange", "navy", "accent text on dark cards"),
+  pair("navy", "bg", "links on page"),
+  pair("navy", "paper", "links on cards"),
+  pair("navy", "navy-100", "menu initials"),
+  pair("success", "success-100", "closed badge"),
+  pair("info", "info-100", "estimate tag, info note"),
+  pair("warn", "warn-100", "open badge, notices"),
+  pair("ink", "warn-100", "notice body text"),
+  pair("danger", "paper", "error text on cards"),
+  pair("danger", "bg", "error text on page"),
+  pair("danger", "danger-100", "error panel"),
+  pair("on-dark", "danger", "danger button label"),
+  pair("line-strong", "paper", "input borders (UI component)", 3),
+  pair("line-strong", "bg", "borders on page (UI component)", 3),
+  pair("navy", "bg", "focus ring on page", 3),
+  pair("orange", "navy-900", "focus ring on dark", 3),
 ];
 
 function readTokens(path: string): Map<string, string> {

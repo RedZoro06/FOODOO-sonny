@@ -3,6 +3,8 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useLocalStamp } from "../app/clock.ts";
 import { DEMO_ENABLED } from "../app/demoConfig.ts";
+import { useOpenDemo } from "../app/useOpenDemo.ts";
+import { README_URL } from "../app/links.ts";
 import { useToast } from "../app/toast.ts";
 import { Button } from "../components/Button.tsx";
 import { DemoPicker } from "../components/DemoPicker.tsx";
@@ -36,10 +38,17 @@ import {
 import { modeOf } from "../domain/pos.ts";
 import { validateHours, type HoursErrors } from "../domain/setup.ts";
 import { useT } from "../i18n/index.ts";
-
-export const README_URL = "https://github.com/not-notyou-you/FOODOO#readme";
+import { useStartTour } from "../app/useStartTour.ts";
 
 type Confirm = "delete" | "removeDemo" | null;
+
+const SECTIONS = [
+  { id: "set-stall", label: "settings.stall.title" },
+  { id: "set-mode", label: "settings.mode.title" },
+  { id: "set-lang", label: "settings.language.title" },
+  { id: "set-data", label: "settings.data.title" },
+  { id: "set-about", label: "settings.about.title" },
+] as const;
 
 export function Settings() {
   const t = useT();
@@ -54,6 +63,8 @@ export function Settings() {
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState(false);
+  const openDemo = useOpenDemo();
+  const startTour = useStartTour();
 
   if (!stall) {
     return (
@@ -76,7 +87,13 @@ export function Settings() {
 
   function loadDemoEntry(entry: DemoCatalogEntry) {
     return attempt(
-      () => loadDemo(db, demoStallDate(entry, date, time), entry.id),
+      () =>
+        loadDemo(
+          db,
+          demoStallDate(entry, date, time),
+          entry.id,
+          stall?.demo?.moment,
+        ),
       t("settings.data.demoLoaded"),
     );
   }
@@ -119,7 +136,7 @@ export function Settings() {
     try {
       await action();
       setConfirm(null);
-      navigate("/welcome", { replace: true });
+      navigate("/start", { replace: true });
     } catch {
       toast.show(t("common.saveFailed"));
       setBusy(false);
@@ -128,6 +145,16 @@ export function Settings() {
 
   return (
     <Screen title={t("settings.title")}>
+      <nav className="jump" aria-label={t("settings.jump")}>
+        <ul>
+          {SECTIONS.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`}>{t(section.label)}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <section className="card settings-section" aria-labelledby="set-stall">
         <h2 id="set-stall">{t("settings.stall.title")}</h2>
         <form className="form form--inline" noValidate onSubmit={onSaveName}>
@@ -215,15 +242,25 @@ export function Settings() {
                   >
                     {t("settings.data.switchDemo")}
                   </Button>
+                  <Button
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={startTour}
+                  >
+                    {t("tour.replay")}
+                  </Button>
                   <DemoPicker
                     open={picking}
                     busy={busy}
                     onClose={() => {
                       setPicking(false);
                     }}
-                    onPick={(entry) => {
+                    initial={stall.demo?.scenario}
+                    onPick={(entry, moment) => {
                       setPicking(false);
-                      void loadDemoEntry(entry);
+                      openDemo(entry, moment).catch(() => {
+                        toast.show(t("common.saveFailed"));
+                      });
                     }}
                   />
                 </>
@@ -267,7 +304,7 @@ export function Settings() {
         <p>{t("settings.about.version", { version: __APP_VERSION__ })}</p>
         <p>{t("settings.about.body")}</p>
         <p>
-          <Link className="link-target" to="/about">
+          <Link className="link-target" to="/">
             {t("settings.about.landing")}
           </Link>
         </p>

@@ -41,7 +41,7 @@ function at(time: string): Date {
 async function measure(
   page: Page,
 ): Promise<Omit<Finding, "viewport" | "shot">> {
-  return page.evaluate(() => {
+  return page.evaluate((viewportWidth) => {
     const doc = document.documentElement;
     const small: string[] = [];
     const clipped: string[] = [];
@@ -90,7 +90,11 @@ async function measure(
         }
       }
       const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.right > window.innerWidth + 1) {
+      if (
+        r.width > 0 &&
+        r.right > viewportWidth + 1 &&
+        el.closest(".visually-hidden") === null
+      ) {
         clipped.push(
           `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)} right=${Math.round(r.right)}`,
         );
@@ -160,20 +164,20 @@ async function measure(
     });
     return {
       lowContrast: low.slice(0, 10),
-      horizontalScroll: doc.scrollWidth > window.innerWidth + 1,
+      horizontalScroll: doc.scrollWidth > viewportWidth + 1,
       scrollWidth: doc.scrollWidth,
       smallTargets: small,
       fontSizes: Array.from(sizes).sort((a, b) => a - b),
       clipped: clipped.slice(0, 8),
     };
-  });
+  }, page.viewportSize()?.width ?? 0);
 }
 
 async function newContext(
   browser: Awaited<ReturnType<typeof chromium.launch>>,
   vp: Viewport,
 ): Promise<BrowserContext> {
-  return browser.newContext({
+  const context = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     timezoneId: "Asia/Jakarta",
     hasTouch: vp.width < 768,
@@ -181,6 +185,10 @@ async function newContext(
     deviceScaleFactor: 1,
     reducedMotion: "no-preference",
   });
+  await context.addInitScript(() => {
+    localStorage.setItem("foodoo.tour", "done");
+  });
+  return context;
 }
 
 async function run(): Promise<void> {
@@ -199,7 +207,11 @@ async function run(): Promise<void> {
       index += 1;
       const file = `${String(index).padStart(2, "0")}-${name}`;
       await page.waitForTimeout(250);
-      await page.screenshot({ path: join(dir, `${file}.png`), fullPage: true });
+      await page.screenshot({
+        path: join(dir, `${file}.png`),
+        fullPage: true,
+        animations: "disabled",
+      });
       findings.push({
         viewport: vp.label,
         shot: file,
@@ -236,7 +248,11 @@ async function run(): Promise<void> {
       await shot(first, "how");
     });
     await step("setup-menus-empty", async () => {
-      await first.goto(`${baseUrl}/welcome`);
+      await first.goto(`${baseUrl}/`);
+      await first
+        .getByRole("button", { name: "Set up my own stall" })
+        .first()
+        .click();
       await first.getByRole("button", { name: "Start setup" }).click();
       await first.getByRole("heading", { level: 1 }).waitFor();
       await shot(first, "setup-menus-empty");
@@ -262,10 +278,18 @@ async function run(): Promise<void> {
     await page.clock.setFixedTime(at("09:00"));
     await step("demo-picker", async () => {
       await page.goto(`${baseUrl}/`);
+      await page
+        .getByRole("button", { name: "Set up my own stall" })
+        .first()
+        .click();
       await page.getByRole("button", { name: "Try demo stall" }).click();
-      await page.getByRole("button", { name: /^Warung Demo/ }).waitFor();
+      await page
+        .getByRole("button", { name: "Open with the real clock" })
+        .waitFor();
       await shot(page, "demo-picker");
-      await page.getByRole("button", { name: /^Warung Demo/ }).click();
+      await page
+        .getByRole("button", { name: "Open with the real clock" })
+        .click();
       await page.getByRole("heading", { level: 1, name: "Today" }).waitFor();
     });
     await step("today-plan-phase", async () => {
@@ -346,8 +370,14 @@ async function run(): Promise<void> {
     await rp.clock.setFixedTime(at("09:00"));
     await step("register", async () => {
       await rp.goto(`${baseUrl}/`);
+      await rp
+        .getByRole("button", { name: "Set up my own stall" })
+        .first()
+        .click();
       await rp.getByRole("button", { name: "Try demo stall" }).click();
-      await rp.getByRole("button", { name: /^Warung Demo/ }).click();
+      await rp
+        .getByRole("button", { name: "Open with the real clock" })
+        .click();
       await rp.getByRole("heading", { level: 1, name: "Today" }).waitFor();
       await rp.goto(`${baseUrl}/settings`);
       await rp

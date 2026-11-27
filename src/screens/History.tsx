@@ -6,6 +6,7 @@ import { CookedDemandChart } from "../components/CookedDemandChart.tsx";
 import { EstimateNumber } from "../components/EstimateNumber.tsx";
 import { DayRow } from "../components/DayRow.tsx";
 import { Screen } from "../components/Screen.tsx";
+import { SuggestionCheckPanel } from "../components/SuggestionCheckPanel.tsx";
 import { WeekStats } from "../components/WeekStats.tsx";
 import { useHistory, useMenus } from "../db/hooks.ts";
 import {
@@ -14,6 +15,7 @@ import {
   pastDays,
   weeklyMetrics,
 } from "../domain/metrics.ts";
+import { weeklyMoney } from "../domain/money.ts";
 import { useI18n } from "../i18n/index.ts";
 
 const PAGE_SIZE = 14;
@@ -53,8 +55,11 @@ export function History() {
         <h2 id="history-week">{t("week.title")}</h2>
         <WeekStats
           metrics={weeklyMetrics(history.menuDays, history.days, date)}
+          money={weeklyMoney(history.menuDays, history.days, menus, date)}
         />
       </section>
+
+      <SuggestionCheckPanel />
 
       {chartMenus.length === 0 ? null : (
         <section className="card panel" aria-labelledby="history-menus">

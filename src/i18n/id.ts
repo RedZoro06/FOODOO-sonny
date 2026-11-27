@@ -3,6 +3,22 @@ import type { en } from "./en.ts";
 
 export const id: Record<keyof typeof en, string> = {
   "app.name": "FOODOO",
+  "nav.currentStep": "Langkah hari ini yang sedang berjalan",
+  "today.menus.title": "Menu hari ini",
+  "today.menus.available": "Masih ada",
+  "today.menus.left": "Sisa {qty}",
+  "today.share.action": "Bagikan daftar",
+  "today.share.copied": "Daftar masak disalin",
+  "today.share.failed": "Daftar tidak bisa dibagikan. Coba lagi.",
+  "week.leftoverCost": "Uang hilang karena sisa",
+  "week.missedEarnings": "Untung yang lolos karena habis",
+  "week.moneyNote":
+    "Dihitung dengan harga jual dan modal saat ini. Sisa dihitung sebesar modal dikurangi nilai sisa; untung yang lolos adalah harga jual dikurangi modal.",
+  "plan.cost": "Modal masak {amount}",
+  "plan.revenue": "Jika habis terjual {amount}",
+  "close.progress": "{ready} dari {total} menu siap",
+  "service.progress": "{soldOut} dari {total} menu habis",
+  "settings.jump": "Bagian pengaturan",
   "app.skip": "Langsung ke isi",
   "app.loading": "Memuat…",
   "app.offlineReady": "Siap dipakai tanpa internet.",
@@ -15,8 +31,11 @@ export const id: Record<keyof typeof en, string> = {
   "nav.service": "Penjualan",
   "nav.close": "Tutup",
   "nav.settings": "Pengaturan",
+  "nav.tutorial": "Tutorial",
 
   "header.demo": "Data demo",
+  "header.demoSwitch": "Ganti demo",
+  "header.demoTime": "Jam demo",
   "header.offline": "Offline. Tersimpan di perangkat ini.",
 
   "common.save": "Simpan",
@@ -35,6 +54,8 @@ export const id: Record<keyof typeof en, string> = {
   "lang.en": "English",
   "lang.id": "Bahasa Indonesia",
 
+  "start.title": "Mulai pakai FOODOO",
+  "start.lead": "Semua tersimpan di perangkat ini. Tanpa akun.",
   "welcome.start": "Mulai pengaturan",
   "welcome.continue": "Lanjutkan pengaturan",
   "demo.pick.title": "Pilih warung demo",
@@ -50,6 +71,19 @@ export const id: Record<keyof typeof en, string> = {
     "Angkringan yang buka sampai lewat tengah malam. Penjualan setelah 00:00 tetap dihitung untuk malam warung itu buka.",
   "demo.s4.desc":
     "Warung yang baru buka empat hari. Riwayat belum cukup, jadi saran dimulai dari porsi biasa lalu disesuaikan.",
+  "demo.launch.stall": "1. Pilih warung",
+  "demo.launch.moment": "2. Pencet momen untuk membukanya",
+  "demo.launch.note":
+    "Momen memakai jam demo simulasi, tertulis di samping label Data demo.",
+  "demo.launch.realClock": "Buka dengan jam asli",
+  "demo.moment.plan.title": "Rencana pagi",
+  "demo.moment.plan.desc": "Saran porsi, siap diterima",
+  "demo.moment.service.title": "Jam jualan",
+  "demo.moment.service.desc": "Masakan siap dan satu menu sudah habis",
+  "demo.moment.close.title": "Waktu tutup",
+  "demo.moment.close.desc": "Dua menu habis, tinggal isi sisa",
+  "demo.moment.summary.title": "Ringkasan minggu",
+  "demo.moment.summary.desc": "Hari-hari lalu, grafik, dan uang",
   "demo.refreshed": "Tanggal demo disesuaikan ke hari ini",
   "welcome.demo": "Coba warung demo",
   "welcome.demoNote":
@@ -189,11 +223,11 @@ export const id: Record<keyof typeof en, string> = {
   "transfer.format.csv": "CSV",
   "transfer.format.xlsx": "XLSX",
   "transfer.hint.json":
-    "Cadangan lengkap warung, menu, dan semua hari. Pakai untuk pindah ke HP baru.",
+    "Cadangan lengkap warung, menu, semua hari, dan penjualan kasir. Pakai untuk pindah ke HP baru.",
   "transfer.hint.csv":
     "Catatan harian per menu, satu baris per menu per hari. Bisa dibuka di aplikasi spreadsheet apa pun.",
   "transfer.hint.xlsx":
-    "Cadangan lengkap untuk Excel atau Google Sheets, dalam empat sheet: Stall, Menus, Days, MenuDays.",
+    "Cadangan lengkap untuk Excel atau Google Sheets, dalam lima sheet: Stall, Menus, Days, MenuDays, Sales.",
   "transfer.export.action": "Ekspor file",
   "transfer.exported": "File tersimpan",
   "transfer.exportFailed": "Gagal mengekspor. Coba lagi.",
@@ -324,7 +358,7 @@ export const id: Record<keyof typeof en, string> = {
   "settings.language.title": "Bahasa",
   "settings.data.title": "Data",
   "settings.data.onDevice":
-    "Semua data hanya disimpan di perangkat ini. Tidak ada yang dikirim ke mana pun.",
+    "Semua data hanya disimpan di perangkat ini. Tidak ada yang keluar kecuali Anda bagikan atau ekspor.",
   "settings.data.loadDemo": "Muat warung demo",
   "settings.data.resetDemo": "Atur ulang data demo",
   "settings.data.switchDemo": "Pilih warung demo lain",
@@ -344,7 +378,7 @@ export const id: Record<keyof typeof en, string> = {
   "settings.about.title": "Tentang",
   "settings.about.version": "Versi {version}",
   "settings.about.body":
-    "FOODOO menyarankan porsi dengan aturan tetap yang bisa dijelaskan. Tidak memakai model AI. Lisensi pustaka dan huruf, serta bantuan AI yang dipakai untuk membangun aplikasi ini, tercantum di README proyek.",
+    "FOODOO menyarankan porsi dengan aturan tetap yang bisa dijelaskan. Tidak memakai model AI. Lisensi pustaka dan huruf tercantum di README proyek.",
   "settings.about.link": "Buka README proyek",
 
   "register.title": "Kasir",
@@ -439,7 +473,7 @@ export const id: Record<keyof typeof en, string> = {
     "FOODOO memakai beberapa aturan tetap. Halaman ini menunjukkannya pada sebuah contoh, dihitung dengan kode yang sama yang dipakai aplikasi untuk warung Anda.",
   "how.exampleNote":
     "Warung contoh. Angka-angka ini hanya contoh, bukan data Anda.",
-  "how.demandTitle": "1. Berapa orang yang ingin membeli menu yang habis",
+  "how.demandTitle": "3. Berapa orang yang ingin membeli menu yang habis",
   "how.demandSetup":
     "Contoh: Nasi Uduk. {cooked} porsi dimasak, dan porsi terakhir terjual pukul {time}.",
   "how.barBefore": "(sebelum {time})",
@@ -457,14 +491,13 @@ export const id: Record<keyof typeof en, string> = {
     "Perkiraan tidak pernah lebih dari 3 kali jumlah yang dimasak ({cap} di sini).",
   "how.ruleBusy":
     "Jam ramai dihitung 4 kali, jam biasa 2 kali, dan jam sepi 1 kali. Anda mengaturnya di Pengaturan.",
-  "how.suggestTitle": "2. Cara porsi besok disarankan",
+  "how.suggestTitle": "4. Cara porsi besok disarankan",
   "how.suggestMoney":
     "Setiap porsi tambahan yang terjual memberi untung {gain}. Setiap porsi yang tersisa merugikan {loss}, yaitu biaya memasaknya.",
   "how.suggestCover":
     "Di sini sisa merugikan lebih banyak daripada untung sebuah penjualan, jadi FOODOO tidak memasak untuk hari paling ramai. FOODOO memilih jumlah yang cukup pada sekitar {cover} dari setiap 100 hari sebelumnya.",
   "how.suggestHistory":
     "Pada {count} hari {weekdays} terakhir, peminatnya: {values}.",
-  "how.suggested": "Saran",
   "how.ruleEligible":
     "Hanya hari biasa yang sudah ditutup yang dihitung. Hari tidak biasa dan hari yang belum ditutup tidak dipakai.",
   "how.ruleWeekday":
@@ -477,8 +510,105 @@ export const id: Record<keyof typeof en, string> = {
   "how.notAi":
     "Tidak memakai model AI. Setiap angka berasal dari aturan tetap di halaman ini.",
   "how.notCloud":
-    "Tidak mengirim apa pun ke mana pun. Data Anda tetap di perangkat ini.",
+    "Tidak mengirim apa pun sendiri. Data Anda tetap di perangkat ini kecuali Anda bagikan atau ekspor.",
   "how.back": "Kembali ke aplikasi",
+  "how.nav.label": "Langkah di halaman ini",
+  "how.nav.inputs": "Yang Anda isi",
+  "how.nav.sources": "Asal angka",
+  "how.nav.demand": "Peminat tersembunyi",
+  "how.nav.suggest": "Porsi yang disarankan",
+  "how.nav.result": "Yang Anda lihat",
+  "how.nav.accuracy": "Ketepatan",
+  "how.inputsTitle": "1. Yang Anda sampaikan ke FOODOO",
+  "how.inputsLead":
+    "FOODOO tidak punya database makanan dan tidak punya angka gizi. FOODOO berangkat dari apa yang Anda isi tentang warung Anda sendiri.",
+  "how.input.menusTitle": "Menu",
+  "how.input.menusBody":
+    "Nama, harga jual, biaya masak, dan porsi biasa. Diisi sekali, bisa diubah kapan saja.",
+  "how.input.hoursTitle": "Jam ramai",
+  "how.input.hoursBody":
+    "Tandai setiap jam buka sebagai sepi, biasa, atau ramai.",
+  "how.input.nightTitle": "Setiap hari",
+  "how.input.nightBody":
+    "Ketuk Habis saat berjualan, atau catat penjualan di mode Kasir. Malam hari, isi sisa porsi.",
+  "how.input.unusualTitle": "Hari tidak biasa",
+  "how.input.unusualBody":
+    "Tandai hari hujan atau hari libur sebagai tidak biasa agar tidak memengaruhi saran berikutnya.",
+  "how.sourcesTitle": "2. Dari mana setiap angka berasal",
+  "how.sourcesLead":
+    "Tidak ada yang datang dari luar ponsel Anda. Setiap angka diketik oleh Anda atau dihitung dengan aturan tetap.",
+  "how.sources.col.number": "Angka",
+  "how.sources.col.from": "Berasal dari",
+  "how.sources.col.kind": "Jenis",
+  "how.kind.entered": "Anda isi",
+  "how.kind.calculated": "Dihitung",
+  "how.source.cooked": "Porsi dimasak",
+  "how.source.cookedFrom": "Rencana pagi: disarankan dulu, lalu Anda ubah.",
+  "how.source.soldOut": "Jam habis",
+  "how.source.soldOutFrom":
+    "Ketukan Anda di Jualan, atau penjualan terakhir di mode Kasir.",
+  "how.source.leftover": "Sisa porsi",
+  "how.source.leftoverFrom": "Anda, saat menutup hari.",
+  "how.source.demand": "Orang yang ingin membeli menu",
+  "how.source.demandFrom":
+    "Dimasak dikurangi sisa. Jika menu habis, perkiraan dari jam ramai.",
+  "how.source.suggestion": "Porsi yang disarankan",
+  "how.source.suggestionFrom":
+    "Peminat hari-hari lalu, dengan harga dan biaya Anda.",
+  "how.source.money": "Angka uang",
+  "how.source.moneyFrom": "Harga dan biaya Anda seperti hari ini.",
+  "how.demandTry": "Geser jam habis dan lihat perkiraannya berubah.",
+  "how.demandSlider": "Habis pukul",
+  "how.ruleNow.scaled":
+    "Aturan yang dipakai: jam ramai menaikkan {cooked} porsi terjual menjadi satu hari penuh.",
+  "how.ruleNow.late":
+    "Aturan yang dipakai: habis saat jam tutup, jadi peminat = dimasak ({cooked}).",
+  "how.ruleNow.capped":
+    "Aturan yang dipakai: batas atas. Hampir belum ada pembeli yang datang, jadi perkiraan berhenti di {cap}.",
+  "how.suggestTry": "Ubah biaya memasak satu porsi dan lihat saran bergeser.",
+  "how.costSlider": "Biaya masak satu porsi",
+  "how.suggestPrice": "Harga jual pada contoh: {price}.",
+  "how.resultTitle": "5. Yang Anda lihat di aplikasi",
+  "how.resultBody":
+    "Di layar Rencana, setiap kartu menu menampilkan porsi yang disarankan dengan alasan satu baris, seperti pada langkah 4.",
+  "how.resultMore":
+    "Alasan itu menyebut berapa hari lalu yang dipakai, berapa di antaranya habis atau bersisa, dan bagaimana angkanya dibanding terakhir kali.",
+  "how.resultLoop":
+    "Setelah Anda memasak dan menutup hari, angka sebenarnya kembali ke langkah 3 dan saran besok dihitung ulang.",
+  "how.accuracyTitle": "6. Seberapa tepat ini?",
+  "how.accuracyLead":
+    "FOODOO tidak menyebut persentase ketepatan. FOODOO belum diuji pada warung sungguhan. Aturannya hanya dicoba pada warung simulasi, dan hasilnya menggambarkan simulasi, bukan warung Anda.",
+  "how.affectTitle": "Yang membuatnya kurang tepat",
+  "how.affect1": "Riwayat kurang dari 5 hari: saran hanyalah titik awal.",
+  "how.affect2":
+    "Jam habis yang terlewat atau ditebak: peminat menjadi perkiraan.",
+  "how.affect3": "Hari tidak biasa yang tidak ditandai.",
+  "how.affect4": "Jam ramai yang tidak cocok dengan hari nyata Anda.",
+  "how.affect5":
+    "Harga atau biaya yang berubah: angka uang memakai nilai hari ini, juga untuk hari lalu.",
+  "how.improveTitle": "Yang bisa Anda lakukan",
+  "how.improve1": "Isi sisa porsi setiap malam.",
+  "how.improve2": "Konfirmasi jam habis jika Anda bisa.",
+  "how.improve3": "Tandai hari tidak biasa.",
+  "how.improve4": "Atur jam ramai di Pengaturan.",
+  "check.title": "Saran dibandingkan dengan kenyataan",
+  "check.lead":
+    "Untuk setiap hari biasa yang sudah ditutup dan sarannya dibuat dari riwayat, FOODOO membandingkan saran dengan jumlah orang yang ingin membeli menu itu. Hanya 28 hari terakhir yang dipakai.",
+  "check.empty":
+    "Belum cukup hari: {count} dari {min} hari diperiksa. Pemeriksaan muncul setelah {min} hari dengan saran dari riwayat sudah ditutup.",
+  "check.days": "Hari diperiksa",
+  "check.error": "Rata-rata selisih",
+  "check.errorValue": "{value} porsi",
+  "check.covered": "Saran sudah cukup",
+  "check.coveredValue": "{value}% hari",
+  "check.target":
+    "Sasaran: {value}% hari. Harga dan biaya Anda menentukan sasaran ini, karena FOODOO tidak berusaha mencukupi setiap hari.",
+  "check.overUnder":
+    "Di atas jumlah peminat pada {over} hari, di bawahnya pada {under} hari.",
+  "check.estimateNote":
+    "Pada hari menu habis, jumlah peminat itu sendiri adalah perkiraan.",
+  "check.scopeNote":
+    "Ini memeriksa catatan Anda sendiri. Ini bukan janji untuk besok.",
   "close.howLink": "Bagaimana ini dihitung?",
   "settings.about.how": "Cara FOODOO menghitung",
   "settings.data.storageKept":
@@ -531,8 +661,7 @@ export const id: Record<keyof typeof en, string> = {
   "landing.whyPrivateBody":
     "Tanpa login, tanpa server, tanpa data pelanggan. Ekspor atau hapus semua kapan saja.",
   "landing.closingTitle": "Siap mencoba?",
-  "landing.closingBody":
-    "Mulai dengan warung demo di bagian atas halaman ini, atau atur menu Anda sendiri.",
+  "landing.closingBody": "Atur menu Anda sendiri di ponsel ini. Tanpa akun.",
   "landing.installHint":
     "Tips: pakai “Tambahkan ke layar utama” di browser untuk membuka FOODOO seperti aplikasi.",
   "settings.about.landing": "Tentang FOODOO",
@@ -541,4 +670,193 @@ export const id: Record<keyof typeof en, string> = {
   "landing.exampleTitle": "Yang akan Anda lihat",
   "landing.exampleCooked": "Dimasak",
   "landing.exampleSoldOut": "Habis jam",
+  "landing.pageTitle": "Rencana porsi harian",
+  "landing.eyebrow": "Untuk warung dan usaha makanan kecil",
+  "landing.nav.label": "Bagian halaman",
+  "landing.nav.menu": "Menu",
+  "landing.nav.problem": "Masalah",
+  "landing.nav.loop": "Cara kerja",
+  "landing.nav.ecosystem": "Ekosistem",
+  "landing.nav.trust": "Kepercayaan",
+  "landing.eco.title": "Satu putaran, lima bagian yang saling terhubung",
+  "landing.eco.lead":
+    "FOODOO untuk pemilik warung dan usaha makanan kecil yang menentukan porsi dengan perasaan. Tidak ada bagian yang berdiri sendiri: apa yang Anda catat di satu bagian menjadi masukan bagian berikutnya.",
+  "landing.eco.passes": "Diteruskan:",
+  "landing.eco.setupTitle": "Pengaturan",
+  "landing.eco.setupBody": "Menu, harga, biaya, dan jam ramai, diisi sekali.",
+  "landing.eco.setupOut":
+    "angka yang menjadi dasar setiap saran dan perkiraan.",
+  "landing.eco.planTitle": "Rencana",
+  "landing.eco.planBody": "Menyarankan porsi tiap menu, lengkap dengan alasan.",
+  "landing.eco.planOut": "porsi yang Anda masak, setelah Anda ubah.",
+  "landing.eco.serviceTitle": "Jualan dan Kasir",
+  "landing.eco.serviceBody":
+    "Satu ketukan saat menu habis, atau catat penjualan di mode Kasir.",
+  "landing.eco.serviceOut": "jam ketika pembeli tidak bisa lagi dilayani.",
+  "landing.eco.closeTitle": "Tutup",
+  "landing.eco.closeBody": "Sisa porsi, dan jam habis jika terlewat.",
+  "landing.eco.closeOut":
+    "berapa orang yang ingin membeli tiap menu, terhitung atau diperkirakan.",
+  "landing.eco.historyTitle": "Riwayat",
+  "landing.eco.historyBody":
+    "Hari-hari lalu, ringkasan mingguan, dan pemeriksaan saran terhadap kenyataan.",
+  "landing.eco.historyOut":
+    "hari biasa yang sudah ditutup dan membentuk rencana besok.",
+  "landing.eco.loop":
+    "Lalu putaran dimulai lagi dengan rencana pagi yang lebih terinformasi.",
+  "landing.trust.title": "Yang diklaim FOODOO, dan yang tidak",
+  "landing.trust.lead":
+    "Pemilik warung butuh angka yang bisa diperiksa. Inilah batasnya.",
+  "landing.trust.estimateTitle": "Perkiraan diberi label",
+  "landing.trust.estimateBody":
+    "Saat menu habis, jumlah orang yang ingin membelinya adalah tebakan dari jam ramai Anda. Selalu ada kata perkiraan.",
+  "landing.trust.simulatedTitle": "Hanya diuji pada warung simulasi",
+  "landing.trust.simulatedBody":
+    "Backtest dan warung demo memakai data buatan. FOODOO belum diuji pada pemilik warung sungguhan, jadi tidak menyebut persentase ketepatan.",
+  "landing.trust.yoursTitle": "Saran adalah titik awal",
+  "landing.trust.yoursBody":
+    "Anda mengubah setiap angka sebelum memasak. FOODOO tidak menjanjikan untung lebih besar atau sisa lebih sedikit untuk warung Anda.",
+  "landing.trust.rulesTitle": "Tanpa model tersembunyi",
+  "landing.trust.rulesBody":
+    "Tanpa model AI dan tanpa server. Aturan tetapnya dijelaskan langkah demi langkah di halaman di bawah ini.",
+  "landing.nav.team": "Tim",
+  "landing.nav.openApp": "Buka aplikasi",
+  "landing.cta.launch": "Jalankan Aplikasi Demo",
+  "landing.cta.continue": "Lanjut ke aplikasi",
+  "landing.cta.setup": "Atur warung saya sendiri",
+  "landing.cta.note":
+    "Membuka warung dengan data karangan dan tutorial singkat. Tidak ada yang keluar dari perangkat ini.",
+  "landing.try.eyebrow": "Coba sekarang",
+  "landing.try.title": "Jelajahi demo interaktif",
+  "landing.try.lead":
+    "Satu warung lengkap dengan data karangan. Jalankan, lalu tutorial singkat memandu Anda melewati satu hari.",
+  "landing.try.openTitle": "Warung yang siap dipakai",
+  "landing.try.openBody":
+    "Menu dan riwayat berminggu-minggu yang dikarang, sudah tersimpan di perangkat ini.",
+  "landing.try.tourTitle": "Tutorial terpandu",
+  "landing.try.tourBody":
+    "Tujuh langkah singkat dari rencana pagi sampai hasil mingguan. Lewati atau ulangi kapan saja.",
+  "landing.try.freeTitle": "Lalu jelajahi bebas",
+  "landing.try.freeBody":
+    "Ubah angka, tandai menu habis, tutup hari, atau pindah ke warung demo lain.",
+  "landing.problemLead":
+    "Masak kebanyakan, uang terbuang. Masak kekurangan, pembeli pergi, dan catatan tidak pernah menunjukkan berapa orang.",
+  "landing.loopLead":
+    "Empat momen singkat sehari, masing-masing hanya beberapa ketukan.",
+  "landing.seeEyebrow": "Dari panci ke rencana",
+  "landing.seeLead":
+    "Satu menu yang habis, diikuti dari jam jualan sampai pagi berikutnya. Angkanya contoh, dihitung dengan aturan aplikasi ini sendiri.",
+  "landing.preview.service": "Satu ketukan saat panci kosong.",
+  "landing.preview.close":
+    "Malam hari FOODOO memperkirakan berapa orang yang menginginkannya.",
+  "landing.preview.next":
+    "Saran berikutnya belajar dari perkiraan ini, bukan hanya {cooked} porsi yang terjual.",
+  "landing.whyEyebrow": "Yang membedakan",
+  "landing.explorer.title": "Habis jam berapa?",
+  "landing.explorer.cooked": "{cooked} porsi dimasak",
+  "landing.explorer.legendSold": "Pembeli sebelum habis",
+  "landing.explorer.legendMissed": "Pembeli sesudahnya: tidak tercatat",
+  "landing.explorer.arrived": "Pembeli yang sudah datang",
+  "landing.explorer.hint":
+    "Geser penggesernya. Aturannya sama dengan aplikasi, pada warung contoh.",
+  "landing.teamTitle": "Tim di balik FOODOO",
+  "landing.teamBody":
+    "Calon Mantu Idaman, membangun untuk STACK 2026 oleh GDGoC ITB, Kasus 2: Stronger Communities and Everyday Services.",
+  "landing.team.domain": "Perkiraan permintaan, saran porsi, dan backtest",
+  "landing.team.data": "Data di perangkat, ekspor dan impor",
+  "landing.team.screens": "Layar dan komponen",
+  "landing.team.platform":
+    "Aplikasi offline, bahasa, aksesibilitas, pengujian, dan deployment",
+  "landing.footerNote": "Data yang Anda isi tetap di perangkat Anda.",
+  "landing.footerLinks": "Tentang FOODOO lebih lanjut",
+  "today.hint.plan": "Periksa tiap angka saran, ubah sesuka Anda, lalu simpan.",
+  "today.hint.service": "Saat menu habis, ketuk agar jamnya tercatat.",
+  "today.hint.close":
+    "Hitung sisanya supaya saran berikutnya belajar dari hari ini.",
+  "tour.label": "Tutorial",
+  "tour.back": "Kembali",
+  "tour.close": "Tutup tutorial",
+  "tour.skipAll": "Lewati tutorial",
+  "tour.tryIt": "Tekan bagian yang disorot untuk lanjut.",
+  "tour.card.title": "Telusuri satu hari penuh",
+  "tour.card.body":
+    "Tujuh langkah singkat satu hari penuh: rencana, jual, tutup, dan tinjau.",
+  "tour.progress": "Langkah {step} dari {total}",
+  "tour.next": "Lanjut",
+  "tour.finish": "Selesai",
+  "tour.goThere": "Antar saya ke sana",
+  "tour.replay": "Ulangi tutorial",
+  "tour.start": "Mulai tutorial",
+  "tour.notNow": "Nanti saja",
+  "tour.register": "Coba register",
+  "tour.sim": "Coba simulasi",
+  "tour.intro.title": "Satu hari dalam 7 langkah",
+  "tour.intro.body":
+    "Rencana, jualan, tutup, lalu lihat hasilnya. Demo diulang dari pagi, dan datanya buatan.",
+  "tour.suggestion.title": "Saran beserta alasannya",
+  "tour.suggestion.body":
+    "Tiap kartu menunjukkan jumlah porsi yang dimasak dan alasannya. Ubah angka dengan + dan −.",
+  "tour.accept.title": "Simpan rencana",
+  "tour.accept.body": "Tekan Terima semua untuk menyimpan porsi hari ini.",
+  "tour.toService.title": "Buka penjualan",
+  "tour.toService.body": "Tekan Penjualan di menu.",
+  "tour.soldOut.title": "Ada menu habis",
+  "tour.soldOut.body":
+    "Ketuk menu untuk mencatat jam habisnya. Bisa dibatalkan dalam 10 detik.",
+  "tour.toClose.title": "Tutup hari",
+  "tour.toClose.body": "Tekan Tutup di menu.",
+  "tour.close.title": "Hitung sisanya",
+  "tour.close.body": "Isi sisa tiap menu, tekan Tutup hari, lalu Simpan semua.",
+  "tour.toHistory.title": "Lihat hasilnya",
+  "tour.toHistory.body":
+    "Tekan Riwayat untuk melihat sisa, menu habis, dan perkiraan penjualan hilang.",
+  "tour.outro.title": "Itulah putaran harian",
+  "tour.outro.body":
+    "Saran besok sudah belajar dari hari ini. Dua hal ini juga bisa dicoba.",
+  "sim.title": "Simulasi per jam",
+  "sim.cardBody":
+    "Lihat pelanggan simulasi datang jam demi jam dan analisisnya berubah.",
+  "sim.open": "Buka simulasi",
+  "sim.note":
+    "Simulasi dengan data demo buatan. Tidak ada yang disimpan ke warung.",
+  "sim.emptyTitle": "Simulasi butuh warung demo",
+  "sim.emptyBody": "Muat warung demo dengan minimal satu menu aktif.",
+  "sim.day": "Hari {day}: {date}",
+  "sim.hours": "{done} dari {total} jam disimulasikan",
+  "sim.dayDone": "Hari ditutup. Saran berikutnya memakai hari ini.",
+  "sim.play": "Putar",
+  "sim.pause": "Jeda",
+  "sim.nextHour": "Jam berikutnya",
+  "sim.nextDay": "Hari berikutnya",
+  "sim.finishDay": "Selesaikan hari",
+  "sim.restart": "Ulang dari awal",
+  "sim.hourTitle": "Aktivitas {from} sampai {to}",
+  "sim.customers": "Pelanggan",
+  "sim.sold": "Terjual",
+  "sim.missed": "Tidak kebagian",
+  "sim.turnedAway": "Habis",
+  "sim.transactions": "Transaksi jam ini",
+  "sim.byHour": "Hari ini per jam",
+  "sim.col.hour": "Jam",
+  "sim.col.sales": "Penjualan",
+  "sim.col.estimate": "Permintaan (perkiraan)",
+  "sim.col.truth": "Permintaan simulasi",
+  "sim.stock": "Stok",
+  "sim.truthNote":
+    "Permintaan simulasi hanya diketahui di dalam simulasi. Warung nyata hanya melihat perkiraan.",
+  "sim.analysis": "Analisis",
+  "sim.pattern": "Pelanggan per jam, rata-rata per hari simulasi",
+  "sim.peak": "Jam tersibuk mulai pukul {from}.",
+  "sim.barValue": "{sold} terjual, {missed} tidak kebagian",
+  "sim.patternEmpty": "Jalankan minimal satu jam untuk melihat polanya.",
+  "sim.menus": "Menu menurut untung per hari",
+  "sim.next": "Masak berikutnya: {qty} porsi",
+  "sim.menuStats":
+    "Untung per hari {profit}. Habis {soldOut} dari {days} hari. Rata-rata sisa {leftover}. Rata-rata permintaan {demand} (perkiraan).",
+  "sim.menusNote":
+    "Berdasarkan 14 hari normal terakhir yang ditutup untuk tiap menu. Hanya menu yang sudah ada di warung yang dibandingkan.",
+  "sim.signal.loss": "Merugi",
+  "sim.signal.sellsOut": "Sering habis",
+  "sim.signal.leftOver": "Sering bersisa",
+  "sim.signal.steady": "Stabil",
 };

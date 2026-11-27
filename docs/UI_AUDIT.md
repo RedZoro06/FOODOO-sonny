@@ -4,7 +4,7 @@ Written for the team (Sonny, Vassel). Every number below was produced by a comma
 
 ## 1. Scope and what the brief did not match
 
-This was a polish pass over the screens that already exist. No screen, feature, engine formula or data model was added or changed. The brief named files and sections that this repository does not have (`docs/SPEC.md`, `docs/DESIGN.md`, `docs/PROGRESS.md`, "section 11", "section 12", `src/app/tokens.css`). As in D-091, the repository's own `AGENTS.md`, `SPEC.md` and `DESIGN.md` were followed, and tokens stay in `src/styles/tokens.css`. The decision record is D-093 in `docs/DECISIONS.md`.
+This was a polish pass over the screens that already exist. No screen, feature, engine formula or data model was added or changed. The brief named files and sections that this repository does not have (`docs/SPEC.md`, `docs/DESIGN.md`, `docs/PROGRESS.md`, "section 11", "section 12", `src/app/tokens.css`). As in D-091, the repository's own the project rules, `SPEC.md` and `DESIGN.md` were followed, and tokens stay in `src/styles/tokens.css`. The decision record is D-093 in `docs/DECISIONS.md`.
 
 ## 2. How the audit was done
 
@@ -94,3 +94,46 @@ npm run lighthouse
 ```
 
 Dependencies were installed with `npm ci --registry=https://registry.npmmirror.com` because `registry.npmjs.org` was unreachable on the build machine; the lockfile integrity hashes were still checked.
+
+## 8. Second pass (2026-11-26, D-094)
+
+"Before" is the build at the start of this session; "after" is the final build. Both were measured on the same machine. `docs/ui/after/` now shows this pass; `docs/ui/before/` is still the original from 2026-11-25.
+
+### Findings
+
+| #   | Finding                                                                                                      | Severity | Fix                                                       |
+| --- | ------------------------------------------------------------------------------------------------------------ | -------- | --------------------------------------------------------- |
+| 11  | History scrolled sideways on phones (page 478 px wide). Section 4 reported 0 because the detector was faulty | High     | Hidden table wrapped in a `div`; detector fixed           |
+| 12  | Type sizes in `px` ignored the browser's text size setting                                                   | Medium   | Type tokens in `rem`; layouts adjusted for 200% at 320 px |
+| 13  | The landing page was 335 px wide at 320 px                                                                   | Medium   | Header and language choice wrap                           |
+| 14  | The Today screen lacked the infinity loop that `DESIGN.md` 5.2 describes                                     | Medium   | Loop graphic added                                        |
+| 15  | Little motion or depth; screens felt flat                                                                    | Low      | `motion.css`, soft shadow, larger radii, tab pill         |
+| 16  | Unit tests timed out intermittently on a busy machine                                                        | Medium   | Half the cores for Vitest                                 |
+
+### Numbers
+
+| Measure                                         | Before             | After     |
+| ----------------------------------------------- | ------------------ | --------- |
+| Unit tests                                      | 394                | 398       |
+| e2e tests                                       | 9                  | 13        |
+| Screens scrolling sideways at 320 px, 100% text | 2 (History, About) | 0         |
+| jest-axe serious or critical violations         | 0                  | 0         |
+| `npm run contrast`                              | not re-run         | all pass  |
+| Page JavaScript, all chunks, gzip               | 154.03 KB          | 154.23 KB |
+| CSS, gzip                                       | 5.85 KB            | 6.59 KB   |
+| Font file                                       | 22,288 bytes       | unchanged |
+| Cold load FCP, median of 5                      | 1192 ms            | 1196 ms   |
+| Cold load LCP, median of 5                      | 1280 ms            | 1284 ms   |
+| Layout shift (cold load and a demo session)     | 0.0000             | 0.0000    |
+| Running animations with reduced motion          | 0                  | 0         |
+
+Screenshot scan of the final build (150 captures): 0 with horizontal scroll, 0 with clipped elements, 0 low-contrast texts, 18 targets under 48 px (the same hidden inputs as finding 3). Font sizes seen: 12, 12.8 (tab labels at 320 px), 14, 16, 20, 24, 28, 32 and 44 px.
+
+The FCP, LCP, layout shift and frame figures come from a one-off Playwright script (Chromium, 390 px, 150 ms latency, 1.6 Mbps, 4x CPU slowdown), which is not in the repository. They are **not** comparable with the Lighthouse figures in section 4.
+
+Frame timing with 4x CPU slowdown (longest of the 59 frames after a tap): across repeated runs the old build ranged from 18 to 93 ms and the new one from 17 to 113 ms. The first visit to Plan and History was slowest in both. The spread between runs is larger than any difference between builds.
+
+### Not done
+
+- **Lighthouse was not re-run.** `registry.npmjs.org` was unreachable, and fetching `lighthouse@12.8.2` from a mirror was not permitted in this session. Section 4 and the README table describe the build before this pass. The 2.0 s cold LCP budget is therefore still unconfirmed.
+- No physical phone was used.
