@@ -2675,6 +2675,66 @@ section.how[aria-labelledby] h2[id] {
   box-shadow: var(--shadow-overlay);
 }
 
+.tour__case {
+  padding: 0 var(--space-3) var(--space-3);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius-sm);
+  background: var(--orange-50);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.tour__case > summary,
+.case-note__title {
+  list-style: none;
+}
+
+.tour__case > summary::-webkit-details-marker,
+.case-note__title::-webkit-details-marker {
+  display: none;
+}
+
+.case-note__title::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-135deg);
+}
+
+.case-note:not([open]) > .case-note__title::after {
+  transform: rotate(45deg);
+}
+
+.tour__case > summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+.tour__case[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.tour__case > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  cursor: pointer;
+}
+
+.tour__case > p {
+  margin: 0;
+}
+
 .tour__card--center {
   top: 50%;
   left: 50%;
@@ -2899,12 +2959,108 @@ body:has(.tour) .toast-region {
 
 .demo-cards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
   gap: var(--space-4);
 }
 
-@media (min-width: 720px) {
-  .demo-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.case,
+.case__step {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.case__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  align-items: start;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case p,
+.case__step p,
+.case-note__body p {
+  max-width: 68ch;
+}
+
+.demo-cards > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1000px) {
+  .demo-cards > :last-child:nth-child(odd) {
+    grid-column: auto;
   }
+}
+
+.case-note {
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius-sm);
+  background: var(--orange-50);
+  color: var(--ink);
+}
+
+.case-note__title {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.case-note__body {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.case-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.case-note__stop {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.launcher__guide {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.launcher__learn {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.launcher__option,
+.launcher__resume {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.launcher__resume {
+  background: var(--orange-50);
 }

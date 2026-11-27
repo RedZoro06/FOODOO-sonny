@@ -718,17 +718,17 @@ export const en = {
   "landing.cta.continue": "Continue to the app",
   "landing.cta.setup": "Set up my own stall",
   "landing.cta.note":
-    "Opens a stall with made-up data and a short guided tutorial. Nothing leaves this device.",
+    "Pick one of four stalls with made-up data, then a tutorial or a guided case. Nothing leaves this device.",
   "landing.try.eyebrow": "Try it now",
   "landing.try.title": "Explore the interactive demo",
   "landing.try.lead":
-    "A complete stall with made-up data. Launch it and a short tutorial walks you through one day.",
-  "landing.try.openTitle": "A stall that is ready",
+    "Four stalls with made-up data. Pick one, then follow a 7-step tutorial or the case that stall is built to show.",
+  "landing.try.openTitle": "Four stalls to choose from",
   "landing.try.openBody":
-    "Made-up menus and weeks of made-up history, already on this device.",
-  "landing.try.tourTitle": "A guided tutorial",
+    "A busy morning stall, an office lunch stall, a night stall and a brand-new one, each with made-up history on this device.",
+  "landing.try.tourTitle": "A tutorial and a guided case",
   "landing.try.tourBody":
-    "Seven short steps from the morning plan to the weekly result. Skip or replay it any time.",
+    "Seven short steps through one day, or a case that explains what happens in that stall and why. Stop or replay any time.",
   "landing.try.freeTitle": "Then explore freely",
   "landing.try.freeBody":
     "Change numbers, mark sell-outs, close the day, or switch to another demo stall.",
@@ -774,6 +774,7 @@ export const en = {
   "tour.card.title": "Walk through a full day",
   "tour.card.body":
     "Seven short steps through one full day: plan, sell, close and review.",
+  "tour.caseLabel": "What happens in this stall",
   "tour.progress": "Step {step} of {total}",
   "tour.next": "Next",
   "tour.finish": "Finish",
@@ -785,7 +786,7 @@ export const en = {
   "tour.sim": "Try the simulation",
   "tour.intro.title": "One day in 7 steps",
   "tour.intro.body":
-    "Plan, sell, close, then see the result. The demo restarts at the morning, and its data is made up.",
+    "Plan, sell, close, then see the result. The demo restarts at the morning, and its data is made up. Each step also explains what happens in this stall.",
   "tour.suggestion.title": "A suggestion with a reason",
   "tour.suggestion.body":
     "Each card shows how many portions to cook and why. Change a number with + and −.",
@@ -853,4 +854,114 @@ export const en = {
   "sim.signal.sellsOut": "Often sells out",
   "sim.signal.leftOver": "Often left over",
   "sim.signal.steady": "Steady",
+  "case.title": "Case guide",
+  "case.eyebrow": "Guided case",
+  "case.intro":
+    "Each demo stall is built to show one situation. Follow the four moments of its day. Each one says what to try and what FOODOO does, with numbers from this stall's own history.",
+  "case.try": "Try this",
+  "case.happens": "What happens",
+  "case.open.plan": "Open the morning plan",
+  "case.open.service": "Open sales",
+  "case.open.close": "Open closing time",
+  "case.open.summary": "Open the weekly summary",
+  "case.resetNote":
+    "Opening a moment sets the demo to that time of day and loads it again, so changes you made to the demo day are reset. The history stays the same.",
+  "case.another":
+    "To follow another case, press the Demo data badge at the top and choose a stall.",
+  "case.stop": "Stop the guide",
+  "case.back": "Back to the case guide",
+  "case.note.label": "Case guide note",
+  "case.card.title": "Follow a case",
+  "case.card.body":
+    "Each demo stall tells one story. Follow it moment by moment, with an explanation of what happens and why.",
+  "case.card.open": "Open the case guide",
+  "case.emptyTitle": "The case guide needs a demo stall",
+  "case.emptyBody":
+    "The guide follows the story of a demo stall. Your own stall is never changed. Open a demo stall first.",
+  "case.unavailableTitle": "No menu to follow",
+  "case.unavailableBody":
+    "Every menu of this demo stall is archived. Restore one in Settings, or load the demo again.",
+  "demo.launch.learnTitle": "Learn how it works with this stall",
+  "demo.launch.tourName": "7-step tutorial",
+  "demo.launch.tourBody":
+    "Press the highlighted items through one full day. Each step also explains what happens in this stall and why.",
+  "demo.launch.resume": "Continue the demo I already have",
+  "demo.launch.resumeNote":
+    "Opens Today without loading anything again. Or pick a stall below to start over.",
+  "demo.launch.guideBody":
+    "A step-by-step guide explains what happens in this stall at each moment of the day, using the numbers from its own history.",
+  "case.start": "Start guided case",
+  "case.s1.title": "A sold-out menu hides demand",
+  "case.s1.situation":
+    "{menu} is usually cooked at {usual} portions, yet it keeps selling out. A sold-out day only records what sold, not what people wanted, so a stall like this quietly loses sales. {menu2} is the opposite case, with portions left over. This stall shows FOODOO correcting both.",
+  "case.s1.plan.try":
+    "Open the morning plan. Compare the card for {menu} with the card for {menu2}.",
+  "case.s1.plan.happens":
+    "{menu}: “{why}”. FOODOO suggests {qty} portions instead of the usual {usual}. {menu2}: “{why2}”. It suggests {qty2} instead of {usual2}. The numbers come from the days the owner recorded, with the sold-out days corrected upwards.",
+  "case.s1.service.try":
+    "Open the Sales screen. The menu that runs out most often has already sold out. Tap another menu to mark it sold out as well.",
+  "case.s1.service.happens":
+    "A tap keeps one thing: the minute the menu ran out. FOODOO combines that minute with the stall's busy hours. If only half of the day's customers had arrived when it ran out, the real demand was about twice the portions cooked. Undo stays for 10 seconds.",
+  "case.s1.close.try":
+    "Open closing time. Enter what is left of the menus that did not sell out, then press Close day.",
+  "case.s1.close.happens":
+    "With leftovers, demand is the portions cooked minus the leftover, so it is exact. For a menu that sold out, FOODOO estimates demand from the sell-out time, never more than three times the portions cooked, and labels it an estimate. These numbers feed tomorrow's suggestion.",
+  "case.s1.summary.try":
+    "Open the weekly summary. Look at the leftovers, the sell-outs and the estimated lost sales.",
+  "case.s1.summary.happens":
+    "Menus that sell out, like {menu}, show estimated lost sales here. Menus with leftovers, like {menu2}, show money lost on wasted food. Tomorrow's number weighs the profit lost by running out against the cost of leftovers, so each menu gets its own number.",
+  "case.s2.title": "One weekday is not another",
+  "case.s2.situation":
+    "An office lunch stall with one sharp noon rush. It is busy on weekdays and quiet at weekends, so one average would be wrong on most days. FOODOO compares each day with the same weekday instead.",
+  "case.s2.plan.try":
+    "Open the morning plan and read the reason on the {menu} card.",
+  "case.s2.plan.happens":
+    "{menu}: “{why}”. FOODOO looks at the same weekday in recent weeks, so {hiDay} get {hiQty} portions and {loDay} only {loQty}. {menu2} is a different story: “{why2}”. It suggests {qty2} against the usual {usual2}.",
+  "case.s2.service.try":
+    "Open the Sales screen and tap a menu that has not run out to mark it sold out.",
+  "case.s2.service.happens":
+    "The stall is open {open} to {close}, with its rush around noon. A menu that runs out before the rush peaks hides far more demand than one that runs out near closing, because most customers were still to come. FOODOO weighs the sell-out time by the busy hours.",
+  "case.s2.close.try":
+    "Open closing time. Enter the leftovers. If something odd happened today, such as rain or a holiday, switch on Unusual day.",
+  "case.s2.close.happens":
+    "A day marked unusual stays in the history but is ignored when suggesting. Ordinary weekday and weekend differences are not exceptions, because comparing the same weekday already handles them.",
+  "case.s2.summary.try":
+    "Open the weekly summary, then open one past day from the list.",
+  "case.s2.summary.happens":
+    "Each day shows what was cooked, what was suggested and the demand. Compare a weekday with a weekend day. The amounts differ because the demand differs, not because the owner changed their mind.",
+  "case.s3.title": "A stall that closes after midnight",
+  "case.s3.situation":
+    "A night stall open {open} to {close}. Its day crosses midnight, so a sale at 01:00 belongs to the evening the stall opened, not to the next calendar day. Without that rule one night would be split into two days.",
+  "case.s3.plan.try":
+    "Open the plan. It is dated for the evening the stall opens, even if the clock has passed midnight.",
+  "case.s3.plan.happens":
+    "{menu}: “{why}”. FOODOO suggests {qty} against the usual {usual}. It compares with the same weekday of the evening the stall opened, so a Friday night that ends on Saturday at 01:00 still counts as Friday. {menu2}: {qty2} instead of {usual2}.",
+  "case.s3.service.try": "Open the Sales screen and mark a menu sold out.",
+  "case.s3.service.happens":
+    "The time is kept on the stall's own clock, where after midnight counts as later than 23:00. A menu that runs out at 00:30 is correctly seen as running out late, near closing, not early in the day.",
+  "case.s3.close.try":
+    "Open closing time. Enter the leftovers and close the day, even when it is already past midnight.",
+  "case.s3.close.happens":
+    "The closed day is saved under the evening the stall opened. Demand is worked out the same way as for a daytime stall, using the busy hours between {open} and {close}.",
+  "case.s3.summary.try": "Open the weekly summary and look at the latest days.",
+  "case.s3.summary.happens":
+    "Each night appears once, under the day it started. {hiDay} are the busiest evenings here, with {hiQty} portions of {menu}, and {loDay} the quietest, with {loQty}.",
+  "case.s4.title": "A new stall with little history",
+  "case.s4.situation":
+    "This stall opened only {days} days ago. There is not enough history to learn from yet, so FOODOO starts from the usual portions and adjusts a little after each day.",
+  "case.s4.plan.try":
+    "Open the morning plan. Read the reasons on the {menu} and {menu2} cards.",
+  "case.s4.plan.happens":
+    "{menu}: “{why}”, so {qty} instead of {usual}. {menu2}: “{why2}”, so {qty2} instead of {usual2}. With so few days FOODOO moves by about a tenth and no more, because a few days can mislead. A suggestion based on a real pattern needs at least 5 comparable days.",
+  "case.s4.service.try": "Open the Sales screen and mark a menu sold out.",
+  "case.s4.service.happens":
+    "The sell-out time is saved from the first day. It is turned into a demand estimate when the day is closed, and that estimate is what later suggestions are built from.",
+  "case.s4.close.try":
+    "Open closing time. Enter the leftovers and close the day.",
+  "case.s4.close.happens":
+    "Each closed day adds one more data point. {menu3} still earns {salvage3} for every unsold portion, so leftovers cost it little. Once there is enough history FOODOO leans towards cooking more of it, because its critical ratio is {ratio3}%.",
+  "case.s4.summary.try":
+    "Open the weekly summary. There are only a few days to show.",
+  "case.s4.summary.happens":
+    "With {days} days the charts are short, and that is honest. FOODOO labels estimates and does not pretend to know more than the days recorded. Keep recording and the suggestions turn from a starting point into a pattern.",
 } as const;

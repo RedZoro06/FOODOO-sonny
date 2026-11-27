@@ -28,16 +28,17 @@ const headline = () =>
 
 const noTour = () => screen.queryByRole("region", { name: "Tutorial" });
 
-async function launch() {
+async function openChooser() {
   const buttons = await screen.findAllByRole("button", {
     name: "Launch Demo App",
   });
   fireEvent.click(buttons[0] as HTMLElement);
+  return screen.findByRole("dialog", { name: "Choose a demo stall" });
 }
 
 describe("company page", () => {
   it("opens first and offers the demo launch and an own setup", async () => {
-    renderApp({ db, tour: true, entered: false });
+    renderApp({ db, entered: false });
     await headline();
     expect(noTour()).toBeNull();
     expect(
@@ -61,11 +62,38 @@ describe("company page", () => {
     },
   );
 
-  it("opens the demo only after the launch button and then offers the tutorial", async () => {
-    renderApp({ db, tour: true, entered: false });
+  it("the launch button opens a chooser first and loads nothing until a choice is made", async () => {
+    renderApp({ db, entered: false });
     await headline();
+    const dialog = await openChooser();
     expect(await db.stall.count()).toBe(0);
-    await launch();
+    expect(within(dialog).getAllByRole("radio")).toHaveLength(4);
+    for (const name of [
+      "Start tutorial",
+      "Start guided case",
+      /^Morning plan/,
+      /^Selling/,
+    ]) {
+      expect(within(dialog).getByRole("button", { name })).toBeTruthy();
+    }
+    expect(
+      within(dialog).queryByRole("button", {
+        name: "Continue the demo I already have",
+      }),
+    ).toBeNull();
+    expect(noTour()).toBeNull();
+  });
+
+  it("loads the chosen stall and offers the tutorial", async () => {
+    renderApp({ db, entered: false });
+    await headline();
+    const dialog = await openChooser();
+    fireEvent.click(
+      within(dialog).getByRole("radio", { name: /^Demo Warung Makan Kantor/ }),
+    );
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Start tutorial" }),
+    );
     expect(
       await screen.findByRole("heading", { level: 1, name: "Today" }),
     ).toBeTruthy();
@@ -73,22 +101,48 @@ describe("company page", () => {
     expect(within(region).getByRole("heading").textContent).toBe(
       "One day in 7 steps",
     );
-    expect((await db.stall.toArray())[0]?.settings.isDemo).toBe(true);
+    const stall = (await db.stall.toArray())[0];
+    expect(stall?.settings.isDemo).toBe(true);
+    expect(stall?.demo?.scenario).toBe(2);
   });
 
-  it("resumes a demo stall that already exists", async () => {
-    await loadDemo(db, TODAY);
-    renderApp({ db, tour: true, entered: false });
+  it("opens a stall at a moment without starting the tutorial", async () => {
+    renderApp({ db, entered: false });
     await headline();
-    await launch();
+    const dialog = await openChooser();
+    fireEvent.click(
+      within(dialog).getByRole("radio", { name: /^Demo Angkringan Malam/ }),
+    );
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: /^Closing time/ }),
+    );
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Close" }),
+    ).toBeTruthy();
+    expect(noTour()).toBeNull();
+    expect((await db.stall.toArray())[0]?.demo?.scenario).toBe(3);
+  });
+
+  it("can continue a demo stall that already exists, or start over", async () => {
+    await loadDemo(db, TODAY, 3);
+    renderApp({ db, entered: false });
+    await headline();
+    const dialog = await openChooser();
+    fireEvent.click(
+      within(dialog).getByRole("button", {
+        name: "Continue the demo I already have",
+      }),
+    );
     expect(
       await screen.findByRole("heading", { level: 1, name: "Today" }),
     ).toBeTruthy();
+    expect((await db.stall.toArray())[0]?.demo?.scenario).toBe(3);
+    expect(noTour()).toBeNull();
   });
 
   it("offers a way back, not the demo, when the stall is the owner's own", async () => {
     await freshStall(db, "simple");
-    renderApp({ db, tour: true, entered: false });
+    renderApp({ db, entered: false });
     await headline();
     expect(
       screen.queryByRole("button", { name: "Launch Demo App" }),

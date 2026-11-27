@@ -1,6 +1,8 @@
 // src/components/TourCard.tsx
 import { forwardRef, type CSSProperties } from "react";
 import type { TourStep } from "../app/tourSteps.ts";
+import { useCaseView } from "../app/useCaseView.ts";
+import { caseTextKey } from "../demo/cases.ts";
 import { useT } from "../i18n/index.ts";
 import { Button } from "./Button.tsx";
 import { CloseXIcon } from "./icons/CloseXIcon.tsx";
@@ -22,6 +24,15 @@ interface TourCardProps {
   onLeave: (path: string) => void;
 }
 
+// Small screens keep the explanation one tap away so the card does not cover
+// what it points at; tablets and desktops show it open.
+function isRoomy(): boolean {
+  return (
+    typeof window.matchMedia !== "function" ||
+    window.matchMedia("(min-width: 700px) and (min-height: 560px)").matches
+  );
+}
+
 export const TourCard = forwardRef<HTMLElement, TourCardProps>(
   function TourCard(
     {
@@ -41,6 +52,8 @@ export const TourCard = forwardRef<HTMLElement, TourCardProps>(
     ref,
   ) {
     const t = useT();
+    const view = useCaseView();
+    const roomy = isRoomy();
     const intro = step.id === "intro";
     const outro = step.id === "outro";
     const counted = index >= 1 && index <= total;
@@ -90,6 +103,29 @@ export const TourCard = forwardRef<HTMLElement, TourCardProps>(
           <h2 className="tour__title">{t(`tour.${step.id}.title`)}</h2>
           <p>{t(`tour.${step.id}.body`)}</p>
           {interactive ? <p className="tour__hint">{t("tour.tryIt")}</p> : null}
+          {step.explain === undefined ||
+          view === undefined ||
+          view === null ||
+          view.facts === null ? null : (
+            <details
+              className="tour__case"
+              open={roomy || placement === "center"}
+            >
+              <summary className="eyebrow">
+                {step.explain === "situation"
+                  ? `${t("case.eyebrow")}: ${t(`case.s${view.entry.id}.title`)}`
+                  : t("tour.caseLabel")}
+              </summary>
+              <p>
+                {step.explain === "situation"
+                  ? t(`case.s${view.entry.id}.situation`, view.params)
+                  : t(
+                      caseTextKey(view.entry.id, step.explain, "happens"),
+                      view.params,
+                    )}
+              </p>
+            </details>
+          )}
         </div>
         {outro ? (
           <div className="tour__extras">

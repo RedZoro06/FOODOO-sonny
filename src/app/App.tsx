@@ -8,8 +8,12 @@ import { EntryGate } from "./EntryGate.tsx";
 import { RequireStall } from "./RequireStall.tsx";
 import { useToast } from "./toast.ts";
 import { Splash } from "../components/Splash.tsx";
+import { LaunchProvider } from "../components/LaunchProvider.tsx";
 import { Tour } from "../components/Tour.tsx";
 
+const Case = lazy(() =>
+  import("../screens/Case.tsx").then((m) => ({ default: m.Case })),
+);
 const Close = lazy(() =>
   import("../screens/Close.tsx").then((m) => ({ default: m.Close })),
 );
@@ -71,7 +75,7 @@ export function App() {
   }, []);
 
   return (
-    <>
+    <LaunchProvider>
       <a className="skip-link" href="#main">
         {t("app.skip")}
       </a>
@@ -123,11 +127,12 @@ export function App() {
             <Route path="/day/:date" element={<DayDetail />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/simulate" element={<Simulate />} />
+            <Route path="/case" element={<Case />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
       <Tour />
-    </>
+    </LaunchProvider>
   );
 }

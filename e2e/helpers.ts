@@ -12,3 +12,11 @@ export async function openDemoWithRealClock(page: Page): Promise<void> {
     .getByRole("button", { name: "Open with the real clock" })
     .click();
 }
+
+export async function launchDemoWithRealClock(page: Page): Promise<void> {
+  await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+  await page
+    .getByRole("dialog", { name: "Choose a demo stall" })
+    .getByRole("button", { name: "Open with the real clock" })
+    .click();
+}

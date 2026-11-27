@@ -725,17 +725,17 @@ export const id: Record<keyof typeof en, string> = {
   "landing.cta.continue": "Lanjut ke aplikasi",
   "landing.cta.setup": "Atur warung saya sendiri",
   "landing.cta.note":
-    "Membuka warung dengan data karangan dan tutorial singkat. Tidak ada yang keluar dari perangkat ini.",
+    "Pilih satu dari empat warung berdata karangan, lalu tutorial atau kasus terpandu. Tidak ada yang keluar dari perangkat ini.",
   "landing.try.eyebrow": "Coba sekarang",
   "landing.try.title": "Jelajahi demo interaktif",
   "landing.try.lead":
-    "Satu warung lengkap dengan data karangan. Jalankan, lalu tutorial singkat memandu Anda melewati satu hari.",
-  "landing.try.openTitle": "Warung yang siap dipakai",
+    "Empat warung berdata karangan. Pilih satu, lalu ikuti tutorial 7 langkah atau kasus yang ingin diperlihatkan warung itu.",
+  "landing.try.openTitle": "Empat warung untuk dipilih",
   "landing.try.openBody":
-    "Menu dan riwayat berminggu-minggu yang dikarang, sudah tersimpan di perangkat ini.",
-  "landing.try.tourTitle": "Tutorial terpandu",
+    "Warung pagi yang ramai, warung makan siang kantor, warung malam, dan warung yang baru buka, masing-masing dengan riwayat karangan di perangkat ini.",
+  "landing.try.tourTitle": "Tutorial dan kasus terpandu",
   "landing.try.tourBody":
-    "Tujuh langkah singkat dari rencana pagi sampai hasil mingguan. Lewati atau ulangi kapan saja.",
+    "Tujuh langkah singkat melewati satu hari, atau kasus yang menjelaskan apa yang terjadi di warung itu dan kenapa. Hentikan atau ulangi kapan saja.",
   "landing.try.freeTitle": "Lalu jelajahi bebas",
   "landing.try.freeBody":
     "Ubah angka, tandai menu habis, tutup hari, atau pindah ke warung demo lain.",
@@ -781,6 +781,7 @@ export const id: Record<keyof typeof en, string> = {
   "tour.card.title": "Telusuri satu hari penuh",
   "tour.card.body":
     "Tujuh langkah singkat satu hari penuh: rencana, jual, tutup, dan tinjau.",
+  "tour.caseLabel": "Yang terjadi di warung ini",
   "tour.progress": "Langkah {step} dari {total}",
   "tour.next": "Lanjut",
   "tour.finish": "Selesai",
@@ -792,7 +793,7 @@ export const id: Record<keyof typeof en, string> = {
   "tour.sim": "Coba simulasi",
   "tour.intro.title": "Satu hari dalam 7 langkah",
   "tour.intro.body":
-    "Rencana, jualan, tutup, lalu lihat hasilnya. Demo diulang dari pagi, dan datanya buatan.",
+    "Rencana, jualan, tutup, lalu lihat hasilnya. Demo diulang dari pagi, dan datanya buatan. Tiap langkah juga menjelaskan apa yang terjadi di warung ini.",
   "tour.suggestion.title": "Saran beserta alasannya",
   "tour.suggestion.body":
     "Tiap kartu menunjukkan jumlah porsi yang dimasak dan alasannya. Ubah angka dengan + dan −.",
@@ -859,4 +860,112 @@ export const id: Record<keyof typeof en, string> = {
   "sim.signal.sellsOut": "Sering habis",
   "sim.signal.leftOver": "Sering bersisa",
   "sim.signal.steady": "Stabil",
+  "case.title": "Panduan kasus",
+  "case.eyebrow": "Kasus terpandu",
+  "case.intro":
+    "Tiap warung demo dibuat untuk memperlihatkan satu situasi. Ikuti empat momen dalam harinya. Setiap momen menjelaskan apa yang dicoba dan apa yang dilakukan FOODOO, dengan angka dari riwayat warung ini sendiri.",
+  "case.try": "Coba ini",
+  "case.happens": "Yang terjadi",
+  "case.open.plan": "Buka rencana pagi",
+  "case.open.service": "Buka penjualan",
+  "case.open.close": "Buka jam tutup",
+  "case.open.summary": "Buka ringkasan mingguan",
+  "case.resetNote":
+    "Membuka sebuah momen mengatur demo ke jam itu dan memuatnya ulang, jadi perubahan yang Anda buat pada hari demo kembali seperti semula. Riwayatnya tetap sama.",
+  "case.another":
+    "Untuk mengikuti kasus lain, tekan lencana Data demo di bagian atas lalu pilih warung.",
+  "case.stop": "Hentikan panduan",
+  "case.back": "Kembali ke panduan kasus",
+  "case.note.label": "Catatan panduan kasus",
+  "case.card.title": "Ikuti sebuah kasus",
+  "case.card.body":
+    "Tiap warung demo punya satu cerita. Ikuti momen demi momen, dengan penjelasan apa yang terjadi dan kenapa.",
+  "case.card.open": "Buka panduan kasus",
+  "case.emptyTitle": "Panduan kasus butuh warung demo",
+  "case.emptyBody":
+    "Panduan mengikuti cerita sebuah warung demo. Warung Anda sendiri tidak pernah diubah. Buka warung demo dulu.",
+  "case.unavailableTitle": "Tidak ada menu untuk diikuti",
+  "case.unavailableBody":
+    "Semua menu warung demo ini diarsipkan. Pulihkan satu di Pengaturan, atau muat demo lagi.",
+  "demo.launch.learnTitle": "Pelajari cara kerjanya dengan warung ini",
+  "demo.launch.tourName": "Tutorial 7 langkah",
+  "demo.launch.tourBody":
+    "Tekan bagian yang disorot selama satu hari penuh. Tiap langkah juga menjelaskan apa yang terjadi di warung ini dan kenapa.",
+  "demo.launch.resume": "Lanjutkan demo yang sudah ada",
+  "demo.launch.resumeNote":
+    "Membuka Hari ini tanpa memuat ulang. Atau pilih warung di bawah untuk mulai dari awal.",
+  "demo.launch.guideBody":
+    "Panduan langkah demi langkah menjelaskan apa yang terjadi di warung ini pada tiap momen hari, memakai angka dari riwayatnya sendiri.",
+  "case.start": "Mulai kasus terpandu",
+  "case.s1.title": "Menu yang habis menyembunyikan permintaan",
+  "case.s1.situation":
+    "{menu} biasanya dimasak {usual} porsi, tetapi terus saja habis. Hari yang habis hanya mencatat apa yang terjual, bukan apa yang diinginkan pembeli, jadi warung seperti ini diam-diam kehilangan penjualan. {menu2} kebalikannya, porsinya bersisa. Warung ini memperlihatkan FOODOO mengoreksi keduanya.",
+  "case.s1.plan.try":
+    "Buka rencana pagi. Bandingkan kartu {menu} dengan kartu {menu2}.",
+  "case.s1.plan.happens":
+    "{menu}: “{why}”. FOODOO menyarankan {qty} porsi, bukan {usual} yang biasa. {menu2}: “{why2}”. Sarannya {qty2}, bukan {usual2}. Angkanya berasal dari hari-hari yang dicatat pemilik, dengan hari yang habis dikoreksi ke atas.",
+  "case.s1.service.try":
+    "Buka layar Penjualan. Menu yang paling sering habis sudah habis. Ketuk menu lain untuk menandainya habis juga.",
+  "case.s1.service.happens":
+    "Satu ketukan menyimpan satu hal: menit menu itu habis. FOODOO menggabungkan menit itu dengan jam ramai warung. Kalau baru separuh pembeli hari itu yang datang saat menu habis, permintaan sebenarnya sekitar dua kali porsi yang dimasak. Batalkan tersedia selama 10 detik.",
+  "case.s1.close.try":
+    "Buka jam tutup. Isi sisa menu yang tidak habis, lalu tekan Tutup hari.",
+  "case.s1.close.happens":
+    "Kalau ada sisa, permintaan adalah porsi yang dimasak dikurangi sisa, jadi pasti. Untuk menu yang habis, FOODOO memperkirakan permintaan dari jam habisnya, paling banyak tiga kali porsi yang dimasak, dan menandainya sebagai perkiraan. Angka ini menjadi dasar saran besok.",
+  "case.s1.summary.try":
+    "Buka ringkasan mingguan. Lihat sisa, menu yang habis, dan perkiraan penjualan yang hilang.",
+  "case.s1.summary.happens":
+    "Menu yang habis, seperti {menu}, menampilkan perkiraan penjualan yang hilang di sini. Menu yang bersisa, seperti {menu2}, menampilkan uang yang hilang karena makanan terbuang. Angka besok menimbang untung yang hilang karena kehabisan terhadap biaya sisa, jadi tiap menu punya angkanya sendiri.",
+  "case.s2.title": "Satu hari tidak sama dengan hari lain",
+  "case.s2.situation":
+    "Warung makan siang kantor dengan satu jam ramai tajam di tengah hari. Ramai di hari kerja dan sepi di akhir pekan, jadi satu rata-rata akan salah di sebagian besar hari. FOODOO membandingkan tiap hari dengan hari yang sama.",
+  "case.s2.plan.try": "Buka rencana pagi dan baca alasan pada kartu {menu}.",
+  "case.s2.plan.happens":
+    "{menu}: “{why}”. FOODOO melihat hari yang sama pada beberapa minggu terakhir, jadi hari {hiDay} mendapat {hiQty} porsi dan hari {loDay} hanya {loQty}. {menu2} ceritanya lain: “{why2}”. Sarannya {qty2}, bukan {usual2} yang biasa.",
+  "case.s2.service.try":
+    "Buka layar Penjualan dan ketuk menu yang belum habis untuk menandainya habis.",
+  "case.s2.service.happens":
+    "Warung buka {open} sampai {close}, dengan jam ramai sekitar tengah hari. Menu yang habis sebelum jam ramai memuncak menyembunyikan jauh lebih banyak permintaan daripada yang habis menjelang tutup, karena sebagian besar pembeli belum datang. FOODOO menimbang jam habis dengan jam ramai.",
+  "case.s2.close.try":
+    "Buka jam tutup. Isi sisanya. Kalau ada kejadian tidak biasa hari ini, seperti hujan atau hari libur, nyalakan Hari tidak biasa.",
+  "case.s2.close.happens":
+    "Hari yang ditandai tidak biasa tetap ada di riwayat tetapi diabaikan saat membuat saran. Perbedaan biasa antara hari kerja dan akhir pekan bukan pengecualian, karena membandingkan hari yang sama sudah menanganinya.",
+  "case.s2.summary.try":
+    "Buka ringkasan mingguan, lalu buka satu hari lalu dari daftar.",
+  "case.s2.summary.happens":
+    "Tiap hari menampilkan yang dimasak, yang disarankan, dan permintaannya. Bandingkan hari kerja dengan hari akhir pekan. Jumlahnya berbeda karena permintaannya berbeda, bukan karena pemilik berubah pikiran.",
+  "case.s3.title": "Warung yang tutup lewat tengah malam",
+  "case.s3.situation":
+    "Warung malam yang buka {open} sampai {close}. Harinya melewati tengah malam, jadi penjualan pukul 01:00 masuk ke malam saat warung buka, bukan ke tanggal berikutnya. Tanpa aturan itu, satu malam akan terpecah jadi dua hari.",
+  "case.s3.plan.try":
+    "Buka rencana. Tanggalnya adalah malam saat warung buka, walau jam sudah lewat tengah malam.",
+  "case.s3.plan.happens":
+    "{menu}: “{why}”. FOODOO menyarankan {qty}, bukan {usual} yang biasa. Pembandingnya hari yang sama pada malam warung buka, jadi malam Jumat yang berakhir Sabtu pukul 01:00 tetap dihitung Jumat. {menu2}: {qty2}, bukan {usual2}.",
+  "case.s3.service.try": "Buka layar Penjualan dan tandai satu menu habis.",
+  "case.s3.service.happens":
+    "Jamnya disimpan menurut jam warung sendiri, di mana lewat tengah malam dihitung lebih akhir dari 23:00. Menu yang habis pukul 00:30 dengan benar dibaca habis terlambat, menjelang tutup, bukan di awal hari.",
+  "case.s3.close.try":
+    "Buka jam tutup. Isi sisanya dan tutup hari, walau sudah lewat tengah malam.",
+  "case.s3.close.happens":
+    "Hari yang ditutup disimpan atas nama malam saat warung buka. Permintaan dihitung dengan cara yang sama seperti warung siang, memakai jam ramai antara {open} dan {close}.",
+  "case.s3.summary.try": "Buka ringkasan mingguan dan lihat hari-hari terbaru.",
+  "case.s3.summary.happens":
+    "Tiap malam muncul sekali, atas nama hari mulainya. Malam {hiDay} paling ramai di sini, dengan {hiQty} porsi {menu}, dan malam {loDay} paling sepi, dengan {loQty}.",
+  "case.s4.title": "Warung baru dengan riwayat sedikit",
+  "case.s4.situation":
+    "Warung ini baru buka {days} hari lalu. Riwayatnya belum cukup untuk dipelajari, jadi FOODOO mulai dari porsi biasa dan menyesuaikan sedikit setelah tiap hari.",
+  "case.s4.plan.try":
+    "Buka rencana pagi. Baca alasan pada kartu {menu} dan {menu2}.",
+  "case.s4.plan.happens":
+    "{menu}: “{why}”, jadi {qty}, bukan {usual}. {menu2}: “{why2}”, jadi {qty2}, bukan {usual2}. Dengan hari yang sedikit, FOODOO bergeser sekitar sepersepuluh saja, karena beberapa hari bisa menyesatkan. Saran berdasarkan pola yang sebenarnya butuh paling sedikit 5 hari yang sebanding.",
+  "case.s4.service.try": "Buka layar Penjualan dan tandai satu menu habis.",
+  "case.s4.service.happens":
+    "Jam habis disimpan sejak hari pertama. Saat hari ditutup, jam itu diubah menjadi perkiraan permintaan, dan perkiraan itulah dasar saran berikutnya.",
+  "case.s4.close.try": "Buka jam tutup. Isi sisanya dan tutup hari.",
+  "case.s4.close.happens":
+    "Tiap hari yang ditutup menambah satu data. {menu3} masih menghasilkan {salvage3} untuk setiap porsi yang tidak terjual, jadi sisanya kecil ruginya. Setelah riwayatnya cukup, FOODOO condong memasak lebih banyak karena rasio kritisnya {ratio3}%.",
+  "case.s4.summary.try":
+    "Buka ringkasan mingguan. Hanya ada beberapa hari untuk ditampilkan.",
+  "case.s4.summary.happens":
+    "Dengan {days} hari, grafiknya pendek, dan itu jujur. FOODOO menandai perkiraan dan tidak berpura-pura tahu lebih banyak dari hari yang tercatat. Terus catat dan sarannya berubah dari titik awal menjadi pola.",
 };

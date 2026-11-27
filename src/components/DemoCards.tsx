@@ -22,6 +22,13 @@ export function DemoCards() {
           {t("tour.start")}
         </Button>
       </section>
+      <section className="card panel" aria-labelledby="today-case">
+        <h2 id="today-case">{t("case.card.title")}</h2>
+        <p>{t("case.card.body")}</p>
+        <Button variant="secondary" to="/case">
+          {t("case.card.open")}
+        </Button>
+      </section>
       <section className="card panel" aria-labelledby="today-sim">
         <h2 id="today-sim">{t("sim.title")}</h2>
         <p>{t("sim.cardBody")}</p>

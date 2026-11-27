@@ -185,9 +185,6 @@ async function newContext(
     deviceScaleFactor: 1,
     reducedMotion: "no-preference",
   });
-  await context.addInitScript(() => {
-    localStorage.setItem("foodoo.tour", "done");
-  });
   return context;
 }
 

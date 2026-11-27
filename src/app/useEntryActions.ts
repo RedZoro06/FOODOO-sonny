@@ -4,7 +4,7 @@ import { useStall } from "../db/hooks.ts";
 import type { MessageKey } from "../i18n/index.ts";
 import { DEMO_ENABLED } from "./demoConfig.ts";
 import { useEnterApp } from "./useEnterApp.ts";
-import { useLaunchDemo } from "./useLaunchDemo.ts";
+import { useLauncher } from "./launcher.ts";
 
 export interface EntryAction {
   label: MessageKey;
@@ -22,7 +22,7 @@ export interface EntryActions {
 export function useEntryActions(): EntryActions {
   const stall = useStall();
   const enterApp = useEnterApp();
-  const launchDemo = useLaunchDemo();
+  const launcher = useLauncher();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -56,7 +56,7 @@ export function useEntryActions(): EntryActions {
     return isDemo && DEMO_ENABLED
       ? {
           ...base,
-          primary: { label: "landing.cta.launch", run: guarded(launchDemo) },
+          primary: { label: "landing.cta.launch", run: launcher.open },
           secondary: null,
           note: "landing.cta.note",
         }
@@ -85,7 +85,7 @@ export function useEntryActions(): EntryActions {
   }
   return {
     ...base,
-    primary: { label: "landing.cta.launch", run: guarded(launchDemo) },
+    primary: { label: "landing.cta.launch", run: launcher.open },
     secondary: { label: "landing.cta.setup", run: go("/start") },
     note: "landing.cta.note",
   };

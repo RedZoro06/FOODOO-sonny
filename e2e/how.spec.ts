@@ -1,5 +1,6 @@
 // e2e/how.spec.ts
 import { expect, test } from "@playwright/test";
+import { launchDemoWithRealClock } from "./helpers.ts";
 
 test("How FOODOO calculates works offline and its sliders change the numbers", async ({
   page,
@@ -62,7 +63,7 @@ test("the suggestion check panel lays its text out in a normal column", async ({
 }) => {
   for (const path of ["/how", "/history"]) {
     await page.goto("/");
-    await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+    await launchDemoWithRealClock(page);
     await page.getByRole("heading", { level: 1, name: "Today" }).waitFor();
     await page.goto(path);
     const lead = page.locator(".suggestion-check p.muted");

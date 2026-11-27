@@ -48,6 +48,7 @@ Source of truth: `PLAN.md` section 4. Acceptance criteria: `SPEC.md`. Evidence: 
 | SH       | Today's menus list and share the cooking list                                          | Should   | Done                   |
 | NV       | Current-step marker, progress cues, settings section links                             | Should   | Done                   |
 | TOUR     | First-run interactive tutorial                                                         | Should   | Done                   |
+| CASE     | Case guide: one story per demo stall, with the numbers from its own history            | Should   | Simulated              |
 | HOW      | Interactive How FOODOO calculates: inputs, sources, two live examples, accuracy limits | Should   | Done                   |
 | CHK      | Suggestions checked against what happened, on the stall's own history                  | Should   | Done                   |
 | PROF     | Company page: ecosystem and trust sections                                             | Should   | Done                   |
@@ -76,9 +77,10 @@ Set `VITE_DEMO=off` in `.env` (copy `.env.example`) to hide the demo stalls; the
 ## 4. Demo access
 
 - **URL:** https://foodoo-d5h.pages.dev (Cloudflare Pages, from `main`; it may lag other branches).
-- **Load demo data:** the app always opens on the company page. **Launch Demo App** opens the first made-up stall at the morning plan. To pick another stall or a different moment, use **Set up my own stall** → **Try demo stall**, or the **Demo data** badge inside the app (synthetic history, fixed seed, dates follow today). Every screen shows a yellow **Demo data** sticker. Demo data cannot be loaded over the owner's own data.
+- **Load demo data:** the app always opens on the company page. **Launch Demo App** opens a chooser: pick one of the four made-up stalls, then start the 7-step tutorial, a guided case, or open a moment (morning plan, selling, closing time, weekly summary). If a demo already exists the chooser also offers to continue it. The same chooser is behind **Set up my own stall** → **Try demo stall** and the **Demo data** badge inside the app (synthetic history, fixed seed, dates follow today). Every screen shows a yellow **Demo data** sticker. Demo data cannot be loaded over the owner's own data.
 - **Reset:** Settings → Data → **Reset demo data**, **Choose another demo stall** or **Remove demo stall**.
-- **Tutorial:** 7 steps, offered once right after **Launch Demo App**; never shown on the company page and never on its own. Back, Next, Skip tutorial, Close and Escape end or move it at any time. Restart: Today → **Start tutorial**, the **Tutorial** button in the desktop sidebar, or Settings → Data → **Replay tutorial** (demo stall only).
+- **Tutorial:** 7 steps, started from the chooser (**Start tutorial**) every time you ask for it; never shown on the company page and never on its own. Back, Next, Skip tutorial, Close and Escape end or move it at any time. Restart: Today → **Start tutorial**, the **Tutorial** button in the desktop sidebar, or Settings → Data → **Replay tutorial** (demo stall only).
+- **Case guide:** each demo stall tells one story: 1 a menu that sells out hides demand, 2 weekdays differ, 3 a stall open past midnight, 4 a new stall with little history. Press **Try demo stall** (or the **Demo data** badge), pick a stall and press **Start guided case**, or open Today → **Open the case guide**. The guide has four moments (plan, sales, closing time, weekly summary). Each says what to try and what FOODOO does, with numbers read from the stall's own history. While the guide is on, a short note follows you onto each of those screens; **Stop the guide** turns it off. Demo stall only; nothing about your own stall is touched.
 - **Hourly simulation:** demo stall → Today → **Open simulation**. Simulated customers arrive hour by hour; nothing is saved.
 - **Register mode:** Settings → Sales mode → Register, plan today, open the Sales tab.
 - **Vercel:** `vercel.json` is committed; import the repository or run `vercel --prod`. No environment variable is required. No Vercel URL is recorded until a deployment exists.

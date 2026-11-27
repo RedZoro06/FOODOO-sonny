@@ -12,12 +12,16 @@ import {
 import { useT } from "../i18n/index.ts";
 import { Button } from "./Button.tsx";
 import { ArrowIcon } from "./icons/ArrowIcon.tsx";
+import { PlayIcon } from "./icons/PlayIcon.tsx";
 import { NavIconFor } from "./NavIconFor.tsx";
 
 interface DemoLauncherProps {
   initial?: DemoScenarioId;
   disabled: boolean;
   onOpen: (entry: DemoCatalogEntry, moment: DemoMoment | null) => void;
+  onGuide: (entry: DemoCatalogEntry) => void;
+  onTutorial: (entry: DemoCatalogEntry) => void;
+  onResume?: (() => void) | undefined;
 }
 
 const ICONS = {
@@ -31,10 +35,14 @@ export function DemoLauncher({
   initial = DEFAULT_DEMO_SCENARIO,
   disabled,
   onOpen,
+  onGuide,
+  onTutorial,
+  onResume,
 }: DemoLauncherProps) {
   const t = useT();
   const name = useId();
   const momentsId = useId();
+  const guideId = useId();
   const [scenario, setScenario] = useState(initial);
   const selected = DEMO_CATALOG.find((entry) => entry.id === scenario);
   if (selected === undefined) {
@@ -42,6 +50,19 @@ export function DemoLauncher({
   }
   return (
     <div className="launcher">
+      {onResume === undefined ? null : (
+        <div className="launcher__resume">
+          <Button
+            variant="secondary"
+            disabled={disabled}
+            icon={<ArrowIcon />}
+            onClick={onResume}
+          >
+            {t("demo.launch.resume")}
+          </Button>
+          <p className="field__hint">{t("demo.launch.resumeNote")}</p>
+        </div>
+      )}
       <fieldset className="launcher__group" disabled={disabled}>
         <legend className="launcher__legend">{t("demo.launch.stall")}</legend>
         <div className="launcher__stalls">
@@ -71,6 +92,43 @@ export function DemoLauncher({
           ))}
         </div>
       </fieldset>
+      <div
+        className="launcher__group launcher__guide"
+        role="group"
+        aria-labelledby={guideId}
+      >
+        <p id={guideId} className="launcher__legend">
+          {t("demo.launch.learnTitle")}
+        </p>
+        <div className="launcher__learn">
+          <div className="launcher__option">
+            <p className="launcher__name">{t("demo.launch.tourName")}</p>
+            <p className="field__hint">{t("demo.launch.tourBody")}</p>
+            <Button
+              disabled={disabled}
+              icon={<PlayIcon />}
+              onClick={() => {
+                onTutorial(selected);
+              }}
+            >
+              {t("tour.start")}
+            </Button>
+          </div>
+          <div className="launcher__option">
+            <p className="launcher__name">{t(`case.s${selected.id}.title`)}</p>
+            <p className="field__hint">{t("demo.launch.guideBody")}</p>
+            <Button
+              disabled={disabled}
+              icon={<PlayIcon />}
+              onClick={() => {
+                onGuide(selected);
+              }}
+            >
+              {t("case.start")}
+            </Button>
+          </div>
+        </div>
+      </div>
       <div className="launcher__group" role="group" aria-labelledby={momentsId}>
         <p id={momentsId} className="launcher__legend">
           {t("demo.launch.moment")}

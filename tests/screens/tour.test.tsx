@@ -7,7 +7,6 @@ import {
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { TOUR_STORAGE_KEY } from "../../src/app/tour.ts";
 import { getStall, loadDemo } from "../../src/db/repositories.ts";
 import type { FoodooDb } from "../../src/db/schema.ts";
 import { memoryStorage, renderApp } from "../app/renderApp.tsx";
@@ -43,16 +42,30 @@ async function press(name: string) {
   fireEvent.click(within(await tour()).getByRole("button", { name }));
 }
 
+// The tutorial starts listening for a tap on its next poll (150 ms) after the
+// target is on screen. A person cannot tap faster than that; a test can.
+async function highlighted() {
+  await screen.findByText("Press the highlighted item to continue.");
+  await new Promise((resolve) => setTimeout(resolve, 350));
+}
+
 function followLink(name: string) {
   fireEvent.click(screen.getAllByRole("link", { name })[0] as HTMLElement);
 }
 
-async function launchFromLanding(storage = memoryStorage()) {
-  renderApp({ db, tour: true, entered: false, storage });
+async function launchFromLanding(stall: RegExp = /^Warung Demo/) {
+  renderApp({ db, entered: false });
   const buttons = await screen.findAllByRole("button", {
     name: "Launch Demo App",
   });
   fireEvent.click(buttons[0] as HTMLElement);
+  const dialog = await screen.findByRole("dialog", {
+    name: "Choose a demo stall",
+  });
+  fireEvent.click(within(dialog).getByRole("radio", { name: stall }));
+  fireEvent.click(
+    within(dialog).getByRole("button", { name: "Start tutorial" }),
+  );
   await atStep("One day in 7 steps");
 }
 
@@ -66,7 +79,7 @@ async function startFromToday() {
 describe("tutorial", () => {
   it("never opens by itself inside the app", async () => {
     await loadDemo(db, TODAY);
-    renderApp({ db, path: "/today", tour: true });
+    renderApp({ db, path: "/today" });
     await screen.findByRole("heading", { level: 1, name: "Today" });
     await new Promise((resolve) => setTimeout(resolve, 300));
     expect(noTour()).toBeNull();
@@ -84,7 +97,7 @@ describe("tutorial", () => {
   it("walks all seven steps, hides behind dialogs and ends with two extras", async () => {
     const storage = memoryStorage();
     await loadDemo(db, TODAY);
-    renderApp({ db, path: "/today", storage, tour: true });
+    renderApp({ db, path: "/today", storage });
     await startFromToday();
     await press("Next");
     await atStep("Save the plan", "Step 2 of 7");
@@ -94,6 +107,7 @@ describe("tutorial", () => {
     followLink("Sales");
     await atStep("A menu runs out", "Step 4 of 7");
     await screen.findByText("Tap a menu the moment it sells out.");
+    await highlighted();
     fireEvent.click(
       document.querySelector(".service-grid .service-tile") as HTMLElement,
     );
@@ -116,12 +130,11 @@ describe("tutorial", () => {
     await press("Try the simulation");
     await screen.findByRole("heading", { level: 1, name: "Hourly simulation" });
     expect(noTour()).toBeNull();
-    expect(storage.getItem(TOUR_STORAGE_KEY)).toBe("done");
   }, 30_000);
 
   it("moves forward with Next and back again with Back", async () => {
     await loadDemo(db, TODAY);
-    renderApp({ db, path: "/today", tour: true });
+    renderApp({ db, path: "/today" });
     await startFromToday();
     expect(
       within(await tour()).queryByRole("button", { name: "Back" }),
@@ -144,7 +157,7 @@ describe("tutorial", () => {
 
   it("does not jump forward again when Back lands on a finished step", async () => {
     await loadDemo(db, TODAY);
-    renderApp({ db, path: "/today", tour: true });
+    renderApp({ db, path: "/today" });
     await startFromToday();
     await press("Next");
     await atStep("Save the plan");
@@ -154,6 +167,7 @@ describe("tutorial", () => {
     await press("Next");
     await atStep("A menu runs out");
     await screen.findByText("Tap a menu the moment it sells out.");
+    await highlighted();
     fireEvent.click(
       document.querySelector(".service-grid .service-tile") as HTMLElement,
     );
@@ -167,11 +181,10 @@ describe("tutorial", () => {
   it("closes with the close button, Skip tutorial and Escape, and leaves the app usable", async () => {
     const storage = memoryStorage();
     await loadDemo(db, TODAY);
-    renderApp({ db, path: "/today", storage, tour: true });
+    renderApp({ db, path: "/today", storage });
     await startFromToday();
     await press("Close tutorial");
     expect(noTour()).toBeNull();
-    expect(storage.getItem(TOUR_STORAGE_KEY)).toBe("done");
 
     await screen.findByRole("heading", { level: 1, name: "Plan" });
     followLink("Today");
@@ -189,19 +202,64 @@ describe("tutorial", () => {
     expect(screen.getByRole("button", { name: "Accept all" })).toBeTruthy();
   });
 
-  it("stays closed after Not now and can be started again from Today", async () => {
-    const storage = memoryStorage();
+  it("closes after Not now and can be started again from Today", async () => {
     await loadDemo(db, TODAY);
-    await launchFromLanding(storage);
+    await launchFromLanding();
     await press("Not now");
     expect(noTour()).toBeNull();
-    expect(storage.getItem(TOUR_STORAGE_KEY)).toBe("done");
     await startFromToday();
+  });
+
+  it("is offered again at the next launch after it was dismissed", async () => {
+    await launchFromLanding();
+    await press("Not now");
+    expect(noTour()).toBeNull();
+    cleanup();
+    await launchFromLanding();
+  });
+
+  it("explains what happens in the chosen stall at each step, with that stall's own numbers", async () => {
+    await launchFromLanding(/^Demo Warung Baru Buka/);
+    await waitFor(() => {
+      expect(
+        screen.getByRole("region", { name: "Tutorial" }).textContent,
+      ).toContain("This stall opened only 4 days ago");
+    });
+    await press("Start tutorial");
+    await screen.findByRole("heading", { level: 1, name: "Plan" });
+    await atStep("A suggestion with a reason", "Step 1 of 7");
+    const card = (await tour()).textContent ?? "";
+    expect(card).toContain("What happens in this stall");
+    expect(card).toContain("Lontong Sayur");
+    expect(card).toContain("Not enough history yet");
+    expect(card).not.toMatch(/\{\w+\}/);
+    const target = document.querySelector(
+      '.card-grid > li[data-menu-id="lontong-sayur"]',
+    );
+    expect(target?.querySelector("input")?.value).toMatch(/^\d+$/);
+  });
+
+  it("uses a different explanation for a different stall", async () => {
+    await launchFromLanding(/^Demo Angkringan Malam/);
+    await waitFor(() => {
+      expect(
+        screen.getByRole("region", { name: "Tutorial" }).textContent,
+      ).toContain("A night stall open 18:00 to 02:00");
+    });
+  });
+
+  it("starts on the stall that was chosen in the launch chooser", async () => {
+    await launchFromLanding(/^Demo Angkringan Malam/);
+    expect((await getStall(db))?.demo?.scenario).toBe(3);
+    await press("Start tutorial");
+    await screen.findByRole("heading", { level: 1, name: "Plan" });
+    await atStep("A suggestion with a reason", "Step 1 of 7");
+    expect((await getStall(db))?.demo?.scenario).toBe(3);
   });
 
   it.each(["/", "/how"])("never shows on the public page %s", async (path) => {
     await loadDemo(db, TODAY);
-    renderApp({ db, path, tour: true });
+    renderApp({ db, path });
     await screen.findByRole("heading", { level: 1 });
     expect(noTour()).toBeNull();
   });

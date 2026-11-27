@@ -1,5 +1,13 @@
 // e2e/tour.spec.ts
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function launchTutorial(page: Page) {
+  await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+  await page
+    .getByRole("dialog", { name: "Choose a demo stall" })
+    .getByRole("button", { name: "Start tutorial" })
+    .click();
+}
 
 test.use({
   storageState: { cookies: [], origins: [] },
@@ -31,6 +39,9 @@ test("the company page comes first, and the tutorial only starts after the demo 
   await expect(tour).toHaveCount(0);
 
   await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+  const chooser = page.getByRole("dialog", { name: "Choose a demo stall" });
+  await expect(chooser.getByRole("radio")).toHaveCount(4);
+  await chooser.getByRole("button", { name: "Start tutorial" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Today" }),
   ).toBeVisible();
@@ -87,7 +98,7 @@ test("the tutorial can be closed with Escape, restarted from Today, and keeps th
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+  await launchTutorial(page);
   const tour = page.getByRole("region", { name: "Tutorial", exact: true });
   await expect(
     tour.getByRole("heading", { name: "One day in 7 steps" }),
@@ -115,7 +126,7 @@ for (const size of [
   }) => {
     await page.setViewportSize(size);
     await page.goto("/");
-    await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+    await launchTutorial(page);
     const tour = page.getByRole("region", { name: "Tutorial", exact: true });
     await tour.getByRole("button", { name: "Start tutorial" }).click();
     for (let index = 0; index < 8; index += 1) {
@@ -145,3 +156,43 @@ for (const size of [
     }
   });
 }
+
+test("the tutorial points at the menu its case talks about and explains the stall", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-03-02T09:00:00+07:00"));
+  await page.goto("/");
+  await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+  const chooser = page.getByRole("dialog", { name: "Choose a demo stall" });
+  await chooser.getByRole("radio", { name: /^Demo Warung Baru Buka/ }).check();
+  await chooser.getByRole("button", { name: "Start tutorial" }).click();
+  const tour = page.getByRole("region", { name: "Tutorial", exact: true });
+  await expect(tour).toContainText("This stall opened only 4 days ago");
+  await tour.getByRole("button", { name: "Start tutorial" }).click();
+  await expect(
+    tour.getByRole("heading", { name: "A suggestion with a reason" }),
+  ).toBeVisible();
+  await page.waitForTimeout(800);
+  const ring = await page.locator(".tour__ring").boundingBox();
+  const card = await page
+    .locator('.card-grid > li[data-menu-id="lontong-sayur"]')
+    .boundingBox();
+  expect(ring).not.toBeNull();
+  expect(card).not.toBeNull();
+  expect(Math.abs((ring?.y ?? 0) - ((card?.y ?? 0) - 6))).toBeLessThan(4);
+  expect(Math.abs((ring?.x ?? 0) - ((card?.x ?? 0) - 6))).toBeLessThan(4);
+  const summary = tour.locator("summary");
+  await expect(summary).toContainText("What happens in this stall");
+  await summary.click();
+  await expect(tour).toContainText("Lontong Sayur");
+  const fits = await page.evaluate(() => {
+    const box = document.querySelector(".tour__card")?.getBoundingClientRect();
+    return (
+      box !== undefined &&
+      box.top >= 0 &&
+      box.bottom <= window.innerHeight &&
+      box.right <= window.innerWidth
+    );
+  });
+  expect(fits).toBe(true);
+});

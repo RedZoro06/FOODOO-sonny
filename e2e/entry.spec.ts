@@ -1,5 +1,6 @@
 // e2e/entry.spec.ts
 import { expect, test } from "@playwright/test";
+import { launchDemoWithRealClock } from "./helpers.ts";
 
 test.use({ timezoneId: "Asia/Jakarta" });
 
@@ -24,7 +25,7 @@ test("the demo opens only from the launch button, and a new tab starts at the co
     page.getByRole("button", { name: "Launch Demo App" }).first(),
   ).toBeVisible();
   await expect(page.getByText("Demo data")).toHaveCount(0);
-  await page.getByRole("button", { name: "Launch Demo App" }).first().click();
+  await launchDemoWithRealClock(page);
   await expect(
     page.getByRole("heading", { level: 1, name: "Today" }),
   ).toBeVisible();

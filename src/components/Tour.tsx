@@ -3,6 +3,7 @@ import {
   startTransition,
   useEffect,
   useCallback,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -15,6 +16,7 @@ import { placeCard, type Box } from "../app/placeCard.ts";
 import { revealTarget } from "../app/revealTarget.ts";
 import { useTour } from "../app/tour.ts";
 import { TOUR_STEPS, TOUR_TOTAL } from "../app/tourSteps.ts";
+import { useCaseView } from "../app/useCaseView.ts";
 import { useStartTour } from "../app/useStartTour.ts";
 import { useStall } from "../db/hooks.ts";
 import { TourCard, type TourPlacement } from "./TourCard.tsx";
@@ -89,6 +91,7 @@ function blockersAround(box: Box) {
 
 export function Tour() {
   const stall = useStall();
+  const caseView = useCaseView();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { step: index, goTo, finish } = useTour();
@@ -106,6 +109,20 @@ export function Tour() {
     !PUBLIC_PATHS.includes(pathname);
   const onPath =
     step !== undefined && (step.path === null || step.path === pathname);
+  // The suggestion step points at the menu the stall's case talks about.
+  const focusMenu =
+    step?.id === "suggestion" && caseView?.facts
+      ? caseView.facts.primary.menuId
+      : null;
+  const targets = useMemo(
+    () =>
+      step === undefined
+        ? []
+        : focusMenu === null
+          ? step.targets
+          : [`.card-grid > li[data-menu-id="${focusMenu}"]`, ...step.targets],
+    [step, focusMenu],
+  );
   const blocked = view?.blocked === true;
 
   const attach = useCallback((node: HTMLElement | null) => {
@@ -165,9 +182,7 @@ export function Tour() {
         }
         if (
           !reached &&
-          step.targets.some(
-            (selector) => document.querySelector(selector) !== null,
-          )
+          targets.some((selector) => document.querySelector(selector) !== null)
         ) {
           armed = true;
         }
@@ -177,7 +192,7 @@ export function Tour() {
         shown?.isConnected === true &&
         shown.contains(document.activeElement);
       const target =
-        !onPath || dialogOpen ? null : held ? shown : findTarget(step.targets);
+        !onPath || dialogOpen ? null : held ? shown : findTarget(targets);
       if (target !== null && target !== shown) {
         shown = target;
         revealTarget(target);
@@ -255,14 +270,14 @@ export function Tour() {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("keydown", onKey);
     };
-  }, [visible, onPath, index, step, goTo, finish]);
+  }, [visible, onPath, index, step, targets, goTo, finish]);
 
   if (!visible || index === null || step === undefined || blocked) {
     return null;
   }
 
   const current = view?.step === index ? view : null;
-  const centred = onPath && step.targets.length === 0;
+  const centred = onPath && targets.length === 0;
   const box = onPath && !centred ? (current?.box ?? null) : null;
   const spot =
     box === null || size.width === 0

@@ -113,6 +113,7 @@ At the cutoff: record the final commit, fill in the README "Final Day log" (star
 | SH | Today's menus list and share the cooking list | Should | Done |
 | NV | Current-step marker, progress cues, settings section links | Should | Done |
 | TOUR | First-run interactive tutorial | Should | Done |
+| CASE | Case guide: one story per demo stall, with the numbers from its own history | Should | Simulated |
 | HOW | Interactive How FOODOO calculates: inputs, sources, two live examples, accuracy limits | Should | Done |
 | CHK | Suggestions checked against what happened, on the stall's own history | Should | Done |
 | PROF | Company page: ecosystem and trust sections | Should | Done |

@@ -4,7 +4,6 @@ import { MemoryRouter } from "react-router-dom";
 import { App } from "../../src/app/App.tsx";
 import { AppProviders } from "../../src/app/AppProviders.tsx";
 import { ENTRY_KEY } from "../../src/app/entry.ts";
-import { TOUR_DONE, TOUR_STORAGE_KEY } from "../../src/app/tour.ts";
 import type { FoodooDb } from "../../src/db/schema.ts";
 
 export const MONDAY_9AM = new Date(2026, 2, 2, 9, 0);
@@ -35,7 +34,6 @@ interface RenderOptions {
   at?: Date;
   now?: () => Date;
   storage?: Storage;
-  tour?: boolean;
   entered?: boolean;
 }
 
@@ -45,16 +43,12 @@ export function renderApp({
   at = MONDAY_9AM,
   now: clock,
   storage = memoryStorage(),
-  tour = false,
   entered = true,
 }: RenderOptions): RenderResult {
   if (entered) {
     window.sessionStorage.setItem(ENTRY_KEY, "1");
   } else {
     window.sessionStorage.removeItem(ENTRY_KEY);
-  }
-  if (!tour) {
-    storage.setItem(TOUR_STORAGE_KEY, TOUR_DONE);
   }
   const now = clock ?? (() => new Date(at.getTime()));
   return render(
